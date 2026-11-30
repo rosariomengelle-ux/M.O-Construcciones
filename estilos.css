@@ -211,7 +211,7 @@ body {
 }
 .nav-brand {
   display: flex; align-items: center;
-  color: #FFFFFF;
+  color: rgba(255,255,255,0.8);  /* sobre imagen, blanco al 80 % (guía de estilo §1) */
   text-decoration: none;
   transition: color 0.4s;
 }
