@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /herramientas/
 
-Sitemap: https://m-o-construcciones.vercel.app/sitemap.xml
+Sitemap: https://www.moconstrucciones.com.ar/sitemap.xml
