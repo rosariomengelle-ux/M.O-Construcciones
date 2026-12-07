@@ -1,6 +1,6 @@
 # Página web de M.O Construcciones · Cómo se usa
 
-Sitio público: https://m-o-construcciones.vercel.app/
+Sitio público: https://www.moconstrucciones.com.ar/ (registrado en NIC Argentina; también responde la dirección vieja https://m-o-construcciones.vercel.app/)
 
 Este archivo explica cómo cambiar cosas de la página sin tener que entender el código.
 Se va completando a medida que se suman mejoras.
@@ -28,9 +28,10 @@ Se va completando a medida que se suman mejoras.
 | `robots.txt` / `sitemap.xml` | Para Google: qué puede leer y cuál es la dirección de la página. |
 | `LEEME_WEB.md` | Este archivo. |
 
-**Si algún día se compra un dominio propio** (por ejemplo `.com.ar`), hay que cambiar la dirección
-`https://m-o-construcciones.vercel.app/` en `index.html` (canonical, `og:url`, `og:image` y los datos de empresa),
-en `robots.txt` y en `sitemap.xml`. Pedíselo a Claude Code.
+**Dominio:** `moconstrucciones.com.ar`, registrado en NIC Argentina (se renueva una vez por año en nic.ar, con Clave Fiscal).
+Está delegado a Vercel (`ns1.vercel-dns.com` y `ns2.vercel-dns.com`). La dirección principal es `https://www.moconstrucciones.com.ar/`:
+`moconstrucciones.com.ar` sin "www" redirige ahí. Si alguna vez cambia, hay que actualizarla en `index.html` (canonical, `og:url`,
+`og:image` y los datos de empresa), en `robots.txt` y en `sitemap.xml`.
 
 ---
 
@@ -157,7 +158,7 @@ Sirve para aparecer en Google Maps y en las búsquedas de "construcción de casa
 4. Cuando pregunte si tenés un lugar que los clientes pueden visitar, respondé **No**.
    Así la dirección **no** se muestra (es una regla: nunca dirección pública).
 5. Área de servicio: **Pilar, Buenos Aires** (podés sumar las localidades vecinas donde trabajan).
-6. Teléfono: +54 11 3396-7462. Sitio web: https://m-o-construcciones.vercel.app/
+6. Teléfono: +54 11 3396-7462. Sitio web: https://www.moconstrucciones.com.ar/
 7. Google pide verificar la empresa (por video, llamada o correo postal, según lo que ofrezca). Seguí sus pasos.
 8. Ya verificado, completá:
    - **Horario:** lunes a viernes, de 8 a 18 h.
