@@ -21,7 +21,7 @@ Se va completando a medida que se suman mejoras.
 | `video/` | El video de portada: `portada.mp4` (computadora), `portada-vertical.mp4` (celular) y sus imágenes fijas `portada.jpg` y `portada-vertical.jpg`. |
 | `fuentes/` | Las tipografías Jost y Cormorant Garamond (de Google Fonts, licencia libre), guardadas en la página para que abra más rápido. |
 | `herramientas/video_portada.py` | El programa que arma esos tres archivos a partir del video original. |
-| `img/logo-horizontal.svg` | El logo M.O del encabezado y del pie (copia de `M.O\Logo\Entrega\02 Versiones\horizontal`). El color lo pone la página: blanco sobre el video, grafito sobre fondo claro. |
+| `img/logo-simbolo.svg` / `img/logo-principal.svg` | El logo M.O: el símbolo va en el encabezado y la versión principal en el pie (copias de `M.O/Logo/Entrega/02 Versiones`). El color lo pone la página: blanco al 80 % sobre el video, grafito sobre fondo claro. |
 | `favicon.ico` / `favicon.svg` / `img/apple-touch-icon.png` | El ícono de la pestaña del navegador y del acceso directo en el celular (copias de `M.O\Logo\Entrega\05 Web`). |
 | `img/og.jpg` | La imagen que aparece al compartir el link por WhatsApp, Instagram o Facebook (1200×630). Hoy es un cuadro del video con el logo; cuando haya fotos de obra conviene cambiarla. |
 | `img/iconos/` | Los íconos de la página (de Tabler Icons, licencia MIT). |
