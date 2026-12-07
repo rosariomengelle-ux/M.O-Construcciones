@@ -200,15 +200,19 @@ body {
 .nav.scrolled .nav-brand,
 .nav.scrolled .nav-links,
 .nav.scrolled .nav-cta { position: relative; z-index: 1; }
-/* Logo M.O (Paso 6, versión horizontal). Se pinta con el color del texto:
-   blanco sobre el video, grafito sobre fondos claros. */
+/* Logo M.O (Paso 6, archivos de M.O/Logo/Entrega/02 Versiones). Se pinta con el color del
+   texto: blanco al 80 % sobre el video, grafito sobre fondos claros.
+   Encabezado: el símbolo solo (en tamaños chicos el texto no se lee).
+   Pie: la versión principal, con CONSTRUCCIONES debajo, grande para que se lea. */
 .logo-mo {
   display: block;
-  aspect-ratio: 397.792 / 85.432;
+  aspect-ratio: var(--proporcion);
   background-color: currentColor;
-  -webkit-mask: url("img/logo-horizontal.svg") no-repeat center / contain;
-          mask: url("img/logo-horizontal.svg") no-repeat center / contain;
+  -webkit-mask: var(--archivo) no-repeat center / contain;
+          mask: var(--archivo) no-repeat center / contain;
 }
+.logo-simbolo   { --archivo: url("img/logo-simbolo.svg");   --proporcion: 152.716 / 85.432; }
+.logo-principal { --archivo: url("img/logo-principal.svg"); --proporcion: 153.92 / 110.596; }
 .nav-brand {
   display: flex; align-items: center;
   color: rgba(255,255,255,0.8);  /* sobre imagen, blanco al 80 % (guía de estilo §1) */
@@ -216,8 +220,8 @@ body {
   transition: color 0.4s;
 }
 .nav.scrolled .nav-brand { color: #4A4A48; }
-.nav-logo { height: 40px; }
-.footer-logo { height: 36px; color: #4A4A48; }
+.nav-logo { height: 34px; }
+.footer-logo { height: 112px; color: #4A4A48; }
 .nav-links { display: flex; gap: 2rem; }
 .nav-links a {
   font-size: 12px; letter-spacing: 1px;
@@ -767,7 +771,8 @@ button.thumb { padding: 0; font: inherit; }
 /* ── RESPONSIVE ── */
 @media (max-width: 768px) {
   .nav-links { display: none; }
-  .nav-logo { height: 32px; }
+  .nav-logo { height: 30px; }
+  .footer-logo { height: 96px; }
   .hamburger { display: flex; }
   .nav { padding: 0 1.25rem; height: 56px; }
 
