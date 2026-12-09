@@ -248,7 +248,7 @@ function enviarFormulario(e) {
   const f = e.target;
 
   const msg = `Hola MO Construcciones! Soy ${f.nombre.value} (${f.tipo.value || document.querySelector('.tipo-btn.active').textContent}). Zona: ${f.zona.value}. Proyecto: ${f.proyecto.value}. ${f.mensaje.value}. Tel: ${f.telefono.value}`;
-  const link = 'https://wa.me/5491133967462?text=' + encodeURIComponent(msg);
+  const link = 'https://wa.me/5491125756087?text=' + encodeURIComponent(msg);
   const ventana = window.open(link, '_blank');
   if (!ventana) { window.location.href = link; return; } // si el navegador bloquea la ventana nueva
 
