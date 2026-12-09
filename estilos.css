@@ -179,7 +179,7 @@ body {
 .nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 2.5rem; height: 68px;
+  padding: 0 2.5rem; height: 80px;
   background: rgba(14,14,12,0.28);
   backdrop-filter: blur(6px);
   border-bottom: 0.5px solid rgba(255,255,255,0.08);
@@ -202,7 +202,7 @@ body {
 .nav.scrolled .nav-cta { position: relative; z-index: 1; }
 /* Logo M.O (Paso 6, archivos de M.O/Logo/Entrega/02 Versiones). Se pinta con el color del
    texto: blanco al 80 % sobre el video, grafito sobre fondos claros.
-   Encabezado: el símbolo chico (trazo más grueso, para tamaños chicos), sin texto.
+   Encabezado: el logo horizontal completo, como el cartel (en celular, el símbolo chico).
    Pie: la versión principal, con CONSTRUCCIONES debajo, grande para que se lea. */
 .logo-mo {
   display: block;
@@ -211,6 +211,7 @@ body {
   -webkit-mask: var(--archivo) no-repeat center / contain;
           mask: var(--archivo) no-repeat center / contain;
 }
+.logo-horizontal { --archivo: url("img/logo-horizontal.svg");  --proporcion: 397.792 / 85.432; }  /* el mismo del cartel de obra */
 .logo-simbolo   { --archivo: url("img/logo-simbolo-chico.svg"); --proporcion: 153.716 / 85.432; }  /* trazo más grueso, hecho para tamaños chicos */
 .logo-principal { --archivo: url("img/logo-principal.svg"); --proporcion: 153.92 / 110.596; }
 .nav-brand {
@@ -219,9 +220,11 @@ body {
   text-decoration: none;
   transition: color 0.4s;
 }
-.nav.scrolled .nav-brand { color: #4A4A48; }
-.nav-logo { height: 34px; }
-.footer-logo { height: 112px; color: #4A4A48; }
+.nav.scrolled .nav-brand { color: rgba(74,74,72,0.8); }  /* grafito al 80 % */
+/* Computadora: logo horizontal completo, como el cartel. Celular: el símbolo chico (no entra el texto). */
+.nav-logo-completo { height: 52px; }
+.nav-logo-corto { display: none; height: 30px; }
+.footer-logo { height: 112px; color: rgba(74,74,72,0.8); }
 .nav-links { display: flex; gap: 2rem; }
 .nav-links a {
   font-size: 12px; letter-spacing: 1px;
@@ -776,7 +779,8 @@ button.thumb { padding: 0; font: inherit; }
 /* ── RESPONSIVE ── */
 @media (max-width: 768px) {
   .nav-links { display: none; }
-  .nav-logo { height: 30px; }
+  .nav-logo-completo { display: none; }
+  .nav-logo-corto { display: block; }
   .footer-logo { height: 96px; }
   .hamburger { display: flex; }
   .nav { padding: 0 1.25rem; height: 56px; }
