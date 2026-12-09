@@ -252,7 +252,7 @@ function enviarFormulario(e) {
   const ventana = window.open(link, '_blank');
   if (!ventana) { window.location.href = link; return; } // si el navegador bloquea la ventana nueva
 
-  f.innerHTML = '<div style="text-align:center;padding:2rem 1rem;"><i class="ti ti-brand-whatsapp" style="font-size:36px;color:#7A6A56;"></i><p style="margin-top:1rem;font-size:15px;color:#4A3E30;font-weight:500;">Se abrió WhatsApp con tu mensaje</p><p style="margin-top:0.5rem;font-size:13px;color:#8A7660;">Tocá enviar en WhatsApp para que nos llegue. Te respondemos en menos de 24 horas.</p></div>';
+  f.innerHTML = '<div style="text-align:center;padding:2rem 1rem;"><i class="ti ti-brand-whatsapp" style="font-size:36px;color:#6C6C6A;"></i><p style="margin-top:1rem;font-size:15px;color:#40403E;font-weight:500;">Se abrió WhatsApp con tu mensaje</p><p style="margin-top:0.5rem;font-size:13px;color:#797977;">Tocá enviar en WhatsApp para que nos llegue. Te respondemos en menos de 24 horas.</p></div>';
 }
 
 
