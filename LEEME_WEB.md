@@ -25,6 +25,7 @@ Se va completando a medida que se suman mejoras.
 | `favicon.ico` / `favicon.svg` / `img/apple-touch-icon.png` | El ícono de la pestaña del navegador y del acceso directo en el celular (copias de `M.O\Logo\Entrega\05 Web`). |
 | `img/og.jpg` | La imagen que aparece al compartir el link por WhatsApp, Instagram o Facebook (1200×630). Hoy es un cuadro del video con el logo; cuando haya fotos de obra conviene cambiarla. |
 | `img/iconos/` | Los íconos de la página (de Tabler Icons, licencia MIT). |
+| `cartel/index.html` | La dirección del QR del cartel de obra (`moconstrucciones.com.ar/cartel`): cuenta el escaneo y lleva a Instagram (punto 8). |
 | `robots.txt` / `sitemap.xml` | Para Google: qué puede leer y cuál es la dirección de la página. |
 | `LEEME_WEB.md` | Este archivo. |
 
@@ -164,3 +165,17 @@ Sirve para aparecer en Google Maps y en las búsquedas de "construcción de casa
    - **Horario:** lunes a viernes, de 8 a 18 h.
    - **Descripción:** la misma de la página ("Empresa familiar con 30 años construyendo casas…"), sin precios.
    - **Fotos:** las de obras terminadas, exportadas con "MO Web". Sin personas, sin carteles con direcciones.
+
+---
+
+## 8. El QR del cartel de obra
+
+El QR del cartel no lleva directo a Instagram: lleva a **`https://www.moconstrucciones.com.ar/cartel`**, que anota el escaneo en
+Google Analytics y en menos de dos segundos abre el Instagram. Así se puede medir el cartel y cambiar el destino sin reimprimir la lona.
+
+- **Ver cuánta gente lo escaneó:** en Google Analytics → Informes → Interacción → **Eventos** → `qr_cartel`. También aparece como la página `/cartel`.
+- **Cambiar a dónde lleva** (por ejemplo, a la sección Obras cuando haya fotos): en `cartel/index.html`, cambiá la línea `var DESTINO = '...'`
+  y también la dirección de las dos líneas que dicen `instagram.com/m.o_construcciones` (son el respaldo si el teléfono bloquea Analytics). Se aprueba como siempre (punto 2).
+- **Un QR por obra:** si algún día querés saber qué cartel trae más consultas, el QR puede llevar a `/cartel?obra=SF`, `/cartel?obra=CB`…
+  y Analytics separa los escaneos por obra. El cartel se rehace con `Automatizaciones\05-Logo\generar_cartel.py`.
+- **No borres ni cambies de nombre la carpeta `cartel/`:** hay lonas impresas que apuntan ahí.
