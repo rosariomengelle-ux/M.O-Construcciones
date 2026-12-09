@@ -202,7 +202,7 @@ body {
 .nav.scrolled .nav-cta { position: relative; z-index: 1; }
 /* Logo M.O (Paso 6, archivos de M.O/Logo/Entrega/02 Versiones). Se pinta con el color del
    texto: blanco al 80 % sobre el video, grafito sobre fondos claros.
-   Encabezado: el símbolo solo (en tamaños chicos el texto no se lee).
+   Encabezado: el símbolo chico (trazo más grueso, para tamaños chicos), sin texto.
    Pie: la versión principal, con CONSTRUCCIONES debajo, grande para que se lea. */
 .logo-mo {
   display: block;
@@ -211,7 +211,7 @@ body {
   -webkit-mask: var(--archivo) no-repeat center / contain;
           mask: var(--archivo) no-repeat center / contain;
 }
-.logo-simbolo   { --archivo: url("img/logo-simbolo.svg");   --proporcion: 152.716 / 85.432; }
+.logo-simbolo   { --archivo: url("img/logo-simbolo-chico.svg"); --proporcion: 153.716 / 85.432; }  /* trazo más grueso, hecho para tamaños chicos */
 .logo-principal { --archivo: url("img/logo-principal.svg"); --proporcion: 153.92 / 110.596; }
 .nav-brand {
   display: flex; align-items: center;
