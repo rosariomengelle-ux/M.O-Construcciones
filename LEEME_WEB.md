@@ -158,7 +158,7 @@ Sirve para aparecer en Google Maps y en las búsquedas de "construcción de casa
 4. Cuando pregunte si tenés un lugar que los clientes pueden visitar, respondé **No**.
    Así la dirección **no** se muestra (es una regla: nunca dirección pública).
 5. Área de servicio: **Pilar, Buenos Aires** (podés sumar las localidades vecinas donde trabajan).
-6. Teléfono: +54 11 3396-7462. Sitio web: https://www.moconstrucciones.com.ar/
+6. Teléfono: +54 11 2575-6087. Sitio web: https://www.moconstrucciones.com.ar/
 7. Google pide verificar la empresa (por video, llamada o correo postal, según lo que ofrezca). Seguí sus pasos.
 8. Ya verificado, completá:
    - **Horario:** lunes a viernes, de 8 a 18 h.
