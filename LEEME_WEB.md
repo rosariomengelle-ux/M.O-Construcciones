@@ -1,6 +1,6 @@
 # Página web de M.O Construcciones · Cómo se usa
 
-Sitio público: https://www.moconstrucciones.com.ar/ (registrado en NIC Argentina; también responde la dirección vieja https://m-o-construcciones.vercel.app/)
+Sitio público: https://www.moconstrucciones.com.ar/ (registrado en NIC Argentina). Es la única dirección para compartir. La vieja de Vercel todavía abre, pero no se usa más; los links de Vercel con letras raras son vistas previas para revisar cambios, no para compartir.
 
 Este archivo explica cómo cambiar cosas de la página sin tener que entender el código.
 Se va completando a medida que se suman mejoras.
