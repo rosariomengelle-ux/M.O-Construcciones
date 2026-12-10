@@ -477,6 +477,10 @@ body {
   display: block; margin-top: 6px;
   font-size: 13px; color: var(--texto-secundario);
 }
+.contact-sub {   /* misma letra y color que "No hace falta tener todo definido" */
+  font-size: 13px; line-height: 1.5; color: var(--texto-secundario);
+  margin: -0.4rem 0 1.2rem;
+}
 .contacto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
 
 .contact-items { display: flex; flex-direction: column; gap: 10px; }
