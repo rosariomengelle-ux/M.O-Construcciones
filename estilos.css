@@ -221,7 +221,7 @@ body {
   transition: color 0.4s;
 }
 .nav.scrolled .nav-brand { color: rgba(74,74,72,0.8); }  /* grafito al 80 % */
-/* Computadora: logo horizontal completo, como el cartel. Celular: el símbolo chico (no entra el texto). */
+/* Logo horizontal completo, como el cartel, en computadora y en celular. */
 .nav-logo-completo { height: 52px; }
 .nav-logo-corto { display: none; height: 30px; }
 .footer-logo { height: 112px; color: rgba(74,74,72,0.8); }
@@ -779,8 +779,8 @@ button.thumb { padding: 0; font: inherit; }
 /* ── RESPONSIVE ── */
 @media (max-width: 768px) {
   .nav-links { display: none; }
-  .nav-logo-completo { display: none; }
-  .nav-logo-corto { display: block; }
+  .nav-logo-completo { height: 36px; }   /* también en celular, como el cartel */
+  .nav-cta { padding: 6px 12px; font-size: 11px; }
   .footer-logo { height: 96px; }
   .hamburger { display: flex; }
   .nav { padding: 0 1.25rem; height: 56px; }
@@ -815,4 +815,8 @@ button.thumb { padding: 0; font: inherit; }
   .modal-header { padding: 1.25rem; }
   .modal-body { padding: 1.25rem; }
   .galeria-principal { height: 220px; }
+}
+
+@media (max-width: 360px) {
+  .nav-logo-completo { height: 30px; }   /* celulares muy angostos: entra igual con el botón y el menú */
 }
