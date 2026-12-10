@@ -477,6 +477,11 @@ body {
   display: block; margin-top: 6px;
   font-size: 13px; color: var(--texto-secundario);
 }
+.servilleta .sin-costo {
+  display: block; margin-top: 14px;
+  font-size: 15px; font-weight: 500; line-height: 1.5;
+  color: var(--texto-principal);
+}
 .contacto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
 
 .contact-items { display: flex; flex-direction: column; gap: 10px; }
