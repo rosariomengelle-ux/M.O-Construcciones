@@ -826,3 +826,9 @@ button.thumb { padding: 0; font: inherit; }
 @media (max-width: 340px) {
   .nav-logo-completo { height: 32px; }
 }
+
+/* Que no quede una palabra sola en el último renglón */
+p { text-wrap: pretty; }
+/* Una oración por renglón, con un poco de aire entre oraciones */
+.renglon { display: block; text-wrap: balance; }
+.renglon + .renglon { margin-top: 0.45em; }
