@@ -163,7 +163,7 @@ Sirve para aparecer en Google Maps y en las búsquedas de "construcción de casa
 7. Google pide verificar la empresa (por video, llamada o correo postal, según lo que ofrezca). Seguí sus pasos.
 8. Ya verificado, completá:
    - **Horario:** lunes a viernes, de 8 a 18 h.
-   - **Descripción:** la misma de la página ("Empresa familiar con 30 años construyendo casas…"), sin precios.
+   - **Descripción:** la misma de la página ("Empresa con 30 años construyendo casas…"), sin precios.
    - **Fotos:** las de obras terminadas, exportadas con "MO Web". Sin personas, sin carteles con direcciones.
 
 ---
