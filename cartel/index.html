@@ -1,40 +1,97 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- Google tag (gtag.js): cuenta cada escaneo del QR del cartel de obra -->
+<!-- Google tag (gtag.js): cuenta los escaneos del QR del cartel y qué opción elige cada uno -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9MSK4ST0RB"></script>
 <script>
-  // A dónde lleva el QR del cartel. Para cambiarlo sin reimprimir la lona, cambiá solo esta línea.
-  var DESTINO = 'https://www.instagram.com/m.o__construcciones';
-
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-9MSK4ST0RB');
-
-  var seFue = false;
-  function irAlDestino() { if (!seFue) { seFue = true; location.replace(DESTINO); } }
-  // Evento "qr_cartel" en Google Analytics (si el cartel trae ?obra=SF, queda anotada la obra).
-  var obra = new URLSearchParams(location.search).get('obra') || 'sin_dato';
-  gtag('event', 'qr_cartel', { obra: obra, event_callback: irAlDestino, event_timeout: 1500 });
-  setTimeout(irAlDestino, 1800);   // por si Analytics está bloqueado
+  // Si el cartel trae ?obra=SF, queda anotada la obra en Analytics y en el mensaje de WhatsApp.
+  var OBRA = new URLSearchParams(location.search).get('obra') || '';
+  gtag('event', 'qr_cartel', { obra: OBRA || 'sin_dato' });
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="4; url=https://www.instagram.com/m.o__construcciones">
+<meta name="theme-color" content="#F4F4F3">
 <title>M.O Construcciones</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
-  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-         gap: 18px; background: #F4F4F3; color: #4A4A48; font-family: system-ui, sans-serif; text-align: center; padding: 24px; }
-  img { width: 180px; opacity: .8; }
-  a { color: #4A4A48; font-size: 15px; }
+  @font-face { font-family: 'Jost'; font-weight: 300 500; font-display: swap; src: url("/fuentes/jost-latin-5.woff2") format('woff2'); }
+  :root { --grafito: #4A4A48; --piedra: #6D6C67; --cemento: #F4F4F3; --borde: rgba(74,74,72,.16); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         padding: 40px 20px; font-family: 'Jost', system-ui, sans-serif; color: var(--grafito);
+         background: linear-gradient(rgba(244,244,243,.82), rgba(244,244,243,.82)), url("/img/textura.jpg") center / cover; background-color: var(--cemento); -webkit-font-smoothing: antialiased; }
+  .logo { width: 150px; opacity: .85; margin-bottom: 40px; }
+  .opciones { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 12px; }
+  .opcion { display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: rgba(255,255,255,.72);
+            border: 1px solid var(--borde); border-radius: 3px; text-decoration: none; color: var(--grafito);
+            transition: background .2s, border-color .2s; }
+  .opcion:active, .opcion:hover { background: #fff; border-color: rgba(74,74,72,.35); }
+  .opcion.principal { background: var(--grafito); border-color: var(--grafito); color: #F4F4F3; }
+  .opcion.principal:active, .opcion.principal:hover { background: #3A3A38; }
+  .icono { width: 26px; height: 26px; flex-shrink: 0; background: currentColor;
+           -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+  .texto { display: flex; flex-direction: column; gap: 3px; }
+  .titulo { font-size: 17px; font-weight: 400; letter-spacing: .2px; }
+  .detalle { font-size: 14px; font-weight: 300; opacity: .8; }
+  .web { margin-top: 28px; font-size: 13px; letter-spacing: 1.5px; color: var(--piedra); text-decoration: none; text-transform: uppercase; }
 </style>
 </head>
 <body>
-  <img src="/img/logo-principal.svg" alt="M.O Construcciones">
-  <p><a id="ir" href="https://www.instagram.com/m.o__construcciones">Ver nuestras obras en Instagram</a></p>
-  <script>document.getElementById('ir').href = DESTINO;</script>
+  <img class="logo" src="/img/logo-principal.svg" alt="M.O Construcciones">
+
+  <nav class="opciones">
+    <!-- Aparece solo cuando la web tiene obras publicadas (las mismas que muestra la sección Obras). -->
+    <a class="opcion principal" id="op-obras" href="/#obras" data-opcion="obras" hidden>
+      <span class="icono" style="--i:url('/img/iconos/home-heart.svg')"></span>
+      <span class="texto"><span class="titulo">Ver nuestras obras</span><span class="detalle">Casas terminadas, en la web</span></span>
+    </a>
+    <a class="opcion principal" id="op-instagram" href="https://www.instagram.com/m.o__construcciones" data-opcion="instagram">
+      <span class="icono" style="--i:url('/img/iconos/brand-instagram.svg')"></span>
+      <span class="texto"><span class="titulo">Obras en proceso</span><span class="detalle">El día a día en Instagram</span></span>
+    </a>
+    <a class="opcion" id="op-whatsapp" href="https://wa.me/5491125756087" data-opcion="whatsapp">
+      <span class="icono" style="--i:url('/img/iconos/brand-whatsapp.svg')"></span>
+      <span class="texto"><span class="titulo">Consultanos por WhatsApp</span><span class="detalle">11 2575-6087</span></span>
+    </a>
+  </nav>
+
+  <a class="web" href="/" data-opcion="web">moconstrucciones.com.ar</a>
+
+<script>
+  // Mensaje ya escrito en WhatsApp: así se sabe que la consulta viene del cartel.
+  var msg = 'Hola, vi el cartel de M.O en una obra' + (OBRA ? ' (' + OBRA + ')' : '') + ' y quería hacer una consulta.';
+  document.getElementById('op-whatsapp').href = 'https://wa.me/5491125756087?text=' + encodeURIComponent(msg);
+
+  // Cada toque queda anotado en Analytics (evento "cartel_opcion") antes de salir de la página.
+  document.querySelectorAll('[data-opcion]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var destino = a.href, fue = false;
+      function ir() { if (!fue) { fue = true; location.href = destino; } }
+      gtag('event', 'cartel_opcion', { opcion: a.dataset.opcion, obra: OBRA || 'sin_dato',
+                                       transport_type: 'beacon', event_callback: ir, event_timeout: 800 });
+      setTimeout(ir, 900);
+    });
+  });
+
+  // Cuando la web tenga obras con fotos, "Ver nuestras obras" pasa a ser la primera opción
+  // e Instagram queda como segunda (misma regla que la sección Obras de la web).
+  fetch('/datos/obras.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (lista) {
+    var hay = lista.some(function (o) {
+      return o.publicar && !(o.proyecto && !o.permiso_estudio) && Array.isArray(o.fotos) && o.fotos.length >= 3;
+    });
+    if (hay) {
+      document.getElementById('op-obras').hidden = false;
+      document.getElementById('op-instagram').classList.remove('principal');
+    }
+  }).catch(function () {});
+</script>
 </body>
 </html>
