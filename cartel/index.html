@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js): cuenta cada escaneo del QR del cartel de obra -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MSK4ST0RB"></script>
+<script>
+  // A dónde lleva el QR del cartel. Para cambiarlo sin reimprimir la lona, cambiá solo esta línea.
+  var DESTINO = 'https://www.instagram.com/m.o__construcciones';
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9MSK4ST0RB');
+
+  var seFue = false;
+  function irAlDestino() { if (!seFue) { seFue = true; location.replace(DESTINO); } }
+  // Evento "qr_cartel" en Google Analytics (si el cartel trae ?obra=SF, queda anotada la obra).
+  var obra = new URLSearchParams(location.search).get('obra') || 'sin_dato';
+  gtag('event', 'qr_cartel', { obra: obra, event_callback: irAlDestino, event_timeout: 1500 });
+  setTimeout(irAlDestino, 1800);   // por si Analytics está bloqueado
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="4; url=https://www.instagram.com/m.o__construcciones">
+<title>M.O Construcciones</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         gap: 18px; background: #F4F4F3; color: #4A4A48; font-family: system-ui, sans-serif; text-align: center; padding: 24px; }
+  img { width: 180px; opacity: .8; }
+  a { color: #4A4A48; font-size: 15px; }
+</style>
+</head>
+<body>
+  <img src="/img/logo-principal.svg" alt="M.O Construcciones">
+  <p><a id="ir" href="https://www.instagram.com/m.o__construcciones">Ver nuestras obras en Instagram</a></p>
+  <script>document.getElementById('ir').href = DESTINO;</script>
+</body>
+</html>
