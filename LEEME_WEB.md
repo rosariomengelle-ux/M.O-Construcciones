@@ -175,7 +175,7 @@ Google Analytics y en menos de dos segundos abre el Instagram. Así se puede med
 
 - **Ver cuánta gente lo escaneó:** en Google Analytics → Informes → Interacción → **Eventos** → `qr_cartel`. También aparece como la página `/cartel`.
 - **Cambiar a dónde lleva** (por ejemplo, a la sección Obras cuando haya fotos): en `cartel/index.html`, cambiá la línea `var DESTINO = '...'`
-  y también la dirección de las dos líneas que dicen `instagram.com/m.o_construcciones` (son el respaldo si el teléfono bloquea Analytics). Se aprueba como siempre (punto 2).
+  y también la dirección de las dos líneas que dicen `instagram.com/m.o__construcciones` (son el respaldo si el teléfono bloquea Analytics). Se aprueba como siempre (punto 2).
 - **Un QR por obra:** si algún día querés saber qué cartel trae más consultas, el QR puede llevar a `/cartel?obra=SF`, `/cartel?obra=CB`…
   y Analytics separa los escaneos por obra. El cartel se rehace con `Automatizaciones\05-Logo\generar_cartel.py`.
 - **No borres ni cambies de nombre la carpeta `cartel/`:** hay lonas impresas que apuntan ahí.
