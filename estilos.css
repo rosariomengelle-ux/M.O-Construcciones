@@ -215,11 +215,11 @@ body {
 .logo-principal { --archivo: url("img/logo-principal.svg"); --proporcion: 153.92 / 110.596; }
 .nav-brand {
   display: flex; align-items: center;
-  color: rgba(255,255,255,0.8);  /* sobre imagen, blanco al 80 % (guía de estilo §1) */
+  color: rgba(255,255,255,0.7);  /* sobre imagen, blanco al 70 % (pedido de Rosario, 10-12-2026) */
   text-decoration: none;
   transition: color 0.4s;
 }
-.nav.scrolled .nav-brand { color: rgba(74,74,72,0.8); }  /* grafito al 80 % */
+.nav.scrolled .nav-brand { color: rgba(74,74,72,0.7); }  /* grafito al 70 % */
 /* Encabezado: símbolo chico con CONSTRUCCIONES, legible también en el teléfono. */
 /* CONSTRUCCIONES mide el 23 % del alto del logo: 11 px en computadora, 8 px en celular. */
 .nav-logo-completo { height: 48px; }
