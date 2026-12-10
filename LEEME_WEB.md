@@ -170,12 +170,20 @@ Sirve para aparecer en Google Maps y en las búsquedas de "construcción de casa
 
 ## 8. El QR del cartel de obra
 
-El QR del cartel no lleva directo a Instagram: lleva a **`https://www.moconstrucciones.com.ar/cartel`**, que anota el escaneo en
-Google Analytics y en menos de dos segundos abre el Instagram. Así se puede medir el cartel y cambiar el destino sin reimprimir la lona.
+El QR del cartel lleva a **`https://www.moconstrucciones.com.ar/cartel`** (`cartel/index.html`): una página chica, con el estilo del cartel,
+que anota el escaneo en Google Analytics y ofrece tres opciones:
 
-- **Ver cuánta gente lo escaneó:** en Google Analytics → Informes → Interacción → **Eventos** → `qr_cartel`. También aparece como la página `/cartel`.
-- **Cambiar a dónde lleva** (por ejemplo, a la sección Obras cuando haya fotos): en `cartel/index.html`, cambiá la línea `var DESTINO = '...'`
-  y también la dirección de las dos líneas que dicen `instagram.com/m.o__construcciones` (son el respaldo si el teléfono bloquea Analytics). Se aprueba como siempre (punto 2).
-- **Un QR por obra:** si algún día querés saber qué cartel trae más consultas, el QR puede llevar a `/cartel?obra=SF`, `/cartel?obra=CB`…
-  y Analytics separa los escaneos por obra. El cartel se rehace con `Automatizaciones\05-Logo\generar_cartel.py`.
+1. **Ver nuestras obras:** el catálogo de la web (`/#obras`). **Aparece sola** cuando la sección Obras tiene obras publicadas con fotos
+   (la misma regla de la web: al menos 3 fotos). Mientras tanto no se muestra.
+2. **Obras en proceso:** el Instagram (@m.o__construcciones), el día a día. Es la primera opción mientras no haya catálogo.
+3. **Consultanos por WhatsApp:** abre WhatsApp con el mensaje ya escrito *"Hola, vi el cartel de M.O en una obra y quería hacer una consulta."*,
+   así sabés que la consulta viene del cartel.
+
+Abajo hay además un link a la web.
+
+- **Ver cuánta gente lo escaneó:** Google Analytics → Informes → Interacción → **Eventos** → `qr_cartel`.
+- **Ver qué eligen:** el evento **`cartel_opcion`**, con el dato `opcion` (`obras`, `instagram`, `whatsapp` o `web`).
+- **Un QR por obra:** si el QR lleva a `/cartel?obra=SF`, Analytics separa los escaneos por obra y el mensaje de WhatsApp dice "(SF)".
+  El cartel se rehace con `Automatizaciones\05-Logo\generar_cartel.py`.
+- **Cambiar textos, links o el teléfono:** en `cartel/index.html`. Se aprueba como siempre (punto 2).
 - **No borres ni cambies de nombre la carpeta `cartel/`:** hay lonas impresas que apuntan ahí.
