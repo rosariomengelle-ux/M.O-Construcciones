@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "m-o-construcciones.vercel.app" }],
+      "destination": "https://www.moconstrucciones.com.ar/:path*",
+      "permanent": true
+    }
+  ]
+}
