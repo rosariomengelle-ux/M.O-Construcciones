@@ -400,6 +400,13 @@ body {
 .obra-card:hover .obra-overlay {
   background: linear-gradient(to top, rgba(12,12,10,0.9) 0%, rgba(12,12,10,0.2) 100%);
 }
+.en-proceso {
+  align-self: flex-start; padding: 0.3rem 0.75rem; margin-bottom: 0.6rem;
+  background: #fafaf8; color: #2e2e2c; border-radius: 3px; font-size: 16px; line-height: 1.3;
+}
+.casa-nombre + .en-proceso {
+  width: fit-content; margin: -0.9rem 0 1.75rem 2.5rem; background: #2e2e2c; color: #fafaf8;
+}
 .obra-nombre {
   font-family: 'Cormorant Garamond', serif;
   font-size: 28px; font-weight: 400; line-height: 1.1; color: #F0F0EE;
@@ -760,6 +767,7 @@ body {
   .casa-barra { height: 56px; padding: 0 1.25rem; }
   .casa .casa-logo { height: 28px; }
   .casa-nombre { font-size: 46px; padding: 1.25rem 1.25rem 1.1rem; }
+  .casa-nombre + .en-proceso { margin: -0.4rem 0 1.25rem 1.25rem; }
   .ad-texto { font-size: 13.5px; bottom: 12px; padding: 6px 10px; }
   .ad-izq { left: 12px; } .ad-der { right: 12px; }
   .casa-parte { padding: 2.75rem 1.25rem 0; }

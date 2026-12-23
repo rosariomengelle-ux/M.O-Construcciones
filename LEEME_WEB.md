@@ -120,6 +120,8 @@ Si ninguna tiene, la sección "Nuestras obras" y su link del menú no se muestra
 Reglas firmes: la ubicación es siempre **"Pilar"** (nunca barrio, lote, dirección ni apellido del cliente),
 nunca precios ni m² con números, y las obras de otros estudios necesitan crédito y permiso.
 
+**Obras que se están construyendo hoy:** con `"en_proceso": true` la tarjeta y la casa dicen "En proceso". Se saca cuando la obra se entrega.
+
 **Obras sin foto terminada:** con `"solo_obra": true` y la lista `proceso` (foto, etapa y fecha) la casa se muestra solo con la línea del tiempo. En `fotos` va la última foto de la obra, que es la de la tarjeta. Cuando haya fotos de la casa terminada, se cargan en `fotos` y se saca `solo_obra`.
 
 ---

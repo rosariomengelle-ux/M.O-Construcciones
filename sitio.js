@@ -79,6 +79,7 @@ function tarjetaObra(o) {
   const ver = document.createElement('span');
   ver.className = 'obra-ver';
   ver.innerHTML = (o.solo_obra ? 'Ver la obra' : o.proceso && o.proceso.length ? 'Ver la obra y la casa' : 'Ver la casa') + ' <i class="ti ti-arrow-right" aria-hidden="true"></i>';
+  if (o.en_proceso) ov.appendChild(el('span', 'en-proceso', 'En proceso'));   // obra que se está construyendo hoy
   ov.append(nom, ver);
   card.appendChild(ov);
   return card;
@@ -283,6 +284,7 @@ function abrirObra(o) {
   const titulo = el('h2', 'casa-nombre', o.nombre_publico);
   titulo.id = 'casaNombre';
   cuerpo.appendChild(titulo);
+  if (o.en_proceso) cuerpo.appendChild(el('p', 'en-proceso', 'En proceso'));
 
   let finales = o.fotos;
   const pares = o.comparaciones || (o.antes && o.despues ? [o] : []);

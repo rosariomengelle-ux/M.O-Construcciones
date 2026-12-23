@@ -91,6 +91,7 @@
     "slug": "casa-el-cebu",
     "codigo": "CB",
     "nombre_publico": "Casa El Cebú",
+    "en_proceso": true,
     "anio": 2026,
     "tipo": "Casa nueva",
     "ubicacion": "Pilar",
