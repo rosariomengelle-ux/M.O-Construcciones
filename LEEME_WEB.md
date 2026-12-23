@@ -101,7 +101,7 @@ Si ninguna tiene, la sección "Nuestras obras" y su link del menú no se muestra
    | `estudio_instagram` | El usuario de Instagram del estudio (`"@estudio"`), para el link. Opcional. |
    | `permiso_estudio` | Fecha en que el estudio dio permiso (`"DD-MM-AAAA"`). **Si hay `proyecto` y esto está vacío, la obra no se muestra.** |
    | `permiso_dueno` | Fecha en que el dueño dijo que sí (`"DD-MM-AAAA"`). **Si está vacío, la casa no se muestra en la web**; solo se ve en la computadora de prueba. |
-   | `antes` / `despues` | Opcional: dos fotos desde el mismo lugar, en obra y terminada. Arman la foto que se desliza. `texto_antes` es el cartelito ("En obra, marzo de 2025"). |
+   | `antes` / `despues` | Opcional: dos fotos desde el mismo lugar, en obra y terminada. Arman la foto que se desliza. La de obra se carga en color: la web la pasa sola a blanco y negro. `texto_antes` es el cartelito ("En obra, marzo de 2025"). |
    | `proceso` | Opcional: las etapas de la línea del tiempo, en orden: `{ "foto": "…", "etapa": "Muros", "fecha": "2025-03" }`. La última puede ir sin fecha: dice "Final". Si la etapa tiene un video corto, se agrega `"video": "fotos/…/linea-1.mp4"` y en `foto` va la imagen que se ve antes de que arranque. Corre solo, sin sonido. |
    | `comparaciones` | Opcional: varias fotos que se deslizan. Lista de `{ "antes": "…", "despues": "…", "texto_antes": "Abril de 2024", "texto_despues": "Junio de 2024" }`. Reemplaza a `antes` / `despues`. |
    | `videos` | Opcional: los videos más largos, con botón para darles play. Lista de `{ "titulo": "La obra en video", "video": "fotos/…/recorrido.mp4" }`. Al lado de cada video va una foto con el mismo nombre (`recorrido.jpg`). |

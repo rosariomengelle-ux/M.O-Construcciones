@@ -574,6 +574,7 @@ body {
 .ad img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ad .ad-antes { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
 .ad + .ad { margin-top: 12px; }
+.ad .ad-antes { filter: grayscale(1); }   /* la obra siempre en blanco y negro: así se nota que es obra */
 .ad-linea { position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; margin-left: -1.5px; background: #fff; }
 .ad-mano {
   position: absolute; left: var(--x); top: 50%; width: 56px; height: 56px; margin: -28px; border-radius: 50%;
