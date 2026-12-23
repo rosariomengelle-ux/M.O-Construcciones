@@ -41,7 +41,9 @@ function obraValida(o) {
     return false;
   }
   if (!Array.isArray(o.fotos) || !o.fotos.length) return false;
-  if (o.fotos.length + (o.interior || []).length < MIN_FOTOS) return false;
+  // Las obras que todavía no tienen foto terminada (solo_obra) cuentan las de la línea del tiempo
+  const cuantas = o.fotos.length + (o.interior || []).length + (o.solo_obra ? o.proceso.length - 1 : 0);
+  if (cuantas < MIN_FOTOS && !PRUEBA) return false;
   return true;
 }
 
@@ -66,7 +68,7 @@ function tarjetaObra(o) {
   img.src = versionChica(o.fotos[0]);
   img.srcset = `${versionChica(o.fotos[0])} 1200w, ${o.fotos[0]} 2400w`;
   img.sizes = '(max-width: 768px) 100vw, 50vw';
-  img.alt = `${o.nombre_publico}, terminada`;
+  img.alt = `${o.nombre_publico}, ${o.solo_obra ? 'en obra' : 'terminada'}`;
   card.appendChild(img);
 
   const ov = document.createElement('div');
@@ -76,7 +78,7 @@ function tarjetaObra(o) {
   nom.textContent = o.nombre_publico;
   const ver = document.createElement('span');
   ver.className = 'obra-ver';
-  ver.innerHTML = (o.proceso && o.proceso.length ? 'Ver la obra y la casa' : 'Ver la casa') + ' <i class="ti ti-arrow-right" aria-hidden="true"></i>';
+  ver.innerHTML = (o.solo_obra ? 'Ver la obra' : o.proceso && o.proceso.length ? 'Ver la obra y la casa' : 'Ver la casa') + ' <i class="ti ti-arrow-right" aria-hidden="true"></i>';
   ov.append(nom, ver);
   card.appendChild(ov);
   return card;
@@ -189,7 +191,7 @@ function lineaDeTiempo(o) {
   cinta.tabIndex = 0;
   cinta.setAttribute('role', 'group');
   cinta.setAttribute('aria-label', 'Fotos de la obra, por etapa');
-  const eje = el('div', 'linea-eje');
+  const eje = el('div', o.proceso.length > 6 ? 'linea-eje muchas' : 'linea-eje');
   eje.style.setProperty('--n', o.proceso.length);
   const pie = el('div', 'linea-pie');
   pie.setAttribute('aria-live', 'polite');
@@ -263,6 +265,8 @@ function abrirObra(o) {
   let finales = o.fotos;
   if (o.antes && o.despues) {
     cuerpo.appendChild(antesDespues(o));
+  } else if (o.solo_obra) {                  // sin foto terminada: se entra directo a la línea del tiempo
+    finales = o.fotos.slice(1);
   } else {
     const tapa = fotoCasa(o.fotos[0], `${o.nombre_publico}, terminada`);
     tapa.className = 'casa-tapa';
@@ -274,7 +278,7 @@ function abrirObra(o) {
     cuerpo.appendChild(parte('La casa por dentro', galeria(o, o.interior, 'interior')));
     finales = finales.filter(f => f !== o.fotos[0]);   // la portada ya es una foto de adentro
   }
-  if (finales.length) cuerpo.appendChild(parte('La casa terminada', galeria(o, finales, 'foto')));
+  if (finales.length) cuerpo.appendChild(parte(o.solo_obra ? 'Más fotos' : 'La casa terminada', galeria(o, finales, 'foto')));
   if (o.video) {
     const v = el('video', 'casa-video');
     v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.src = o.video;

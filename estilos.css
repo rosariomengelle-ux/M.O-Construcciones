@@ -765,6 +765,7 @@ body {
   .linea-fotos { --foto: calc(100vw - 2.5rem - 14px); gap: 8px; }
   .linea-eje { margin: 1rem 0.75rem 0; }
   .linea button { font-size: 14px; }
+  .linea-eje.muchas button { word-spacing: 100vw; line-height: 1.25; }   /* mes arriba y año abajo: así no se pegan */
   .linea-etapa { font-size: 30px; }
   .linea-fecha { font-size: 16px; }
   .casa-video { width: 100%; margin: 2.75rem 0 0; }
