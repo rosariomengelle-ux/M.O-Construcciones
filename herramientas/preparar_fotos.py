@@ -58,7 +58,7 @@ def main():
     print(f"Obra: {a.obra}" + ("" if obra else "  (no está en datos/obras.json: después agregala a mano)"))
     print(f"Desde: {origen}")
     print(f"Hacia: {destino}")
-    viejas = sorted(destino.glob("*.jpg")) if destino.exists() else []
+    viejas = sorted(destino.glob("[0-9][0-9]*.jpg")) if destino.exists() else []  # no toca antes, despues, obra- ni interior-
     if viejas:
         print(f"  Se reemplazan las {len(viejas)} fotos que ya hay en esa carpeta.")
     for i, f in enumerate(fotos, 1):

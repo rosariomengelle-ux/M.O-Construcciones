@@ -112,26 +112,18 @@
 
 <!-- NOSOTROS -->
 <section class="nos-section" id="nosotros">
-  <div class="nos-bg-placeholder"></div>
-  <div class="nos-overlay"></div>
-  <div class="nos-contenido reveal">
-    <div class="nos-lado-izq"></div>
-    <div class="nos-lado-der">
-      <span class="eyebrow" style="color:rgba(171,171,169,0.55);">Quiénes somos</span>
-      <div class="nos-stat">
-        <span class="nos-stat-num">30</span>
-        años en construcción
-      </div>
-      <p class="nos-texto-intro"><span class="renglon">Somos una empresa de zona norte dedicada a la construcción de casas en Pilar.</span><span class="renglon">Empezamos hace más de tres décadas y seguimos construyendo con el mismo compromiso:</span></p>
-      <span class="nos-texto-dest">que cada cliente disfrute su obra.</span>
-      <div class="nos-div"></div>
-      <p class="nos-texto-sec"><span class="renglon">Sabemos que invertir en tu casa es una decisión enorme.</span><span class="renglon">Por eso trabajamos para que el proceso sea tranquilo, transparente y tuyo.</span></p>
-      <div class="nos-pills">
-        <span class="pill" style="border-color:rgba(171,171,169,0.25);color:rgba(171,171,169,0.7);background:rgba(16,16,14,0.2);"><i class="ti ti-home-heart"></i> Construyendo para familias</span>
-        <span class="pill" style="border-color:rgba(171,171,169,0.25);color:rgba(171,171,169,0.7);background:rgba(16,16,14,0.2);"><i class="ti ti-shield-check"></i> 30 años de trayectoria</span>
-        <span class="pill" style="border-color:rgba(171,171,169,0.25);color:rgba(171,171,169,0.7);background:rgba(16,16,14,0.2);"><i class="ti ti-map-pin"></i> Zona Norte GBA</span>
-      </div>
-    </div>
+  <h2 class="nos-titulo">Quiénes somos</h2>
+  <div class="nos-texto reveal">
+    <p class="nos-anios"><span>30</span> años en construcción</p>
+    <p><span class="renglon">Somos una empresa de zona norte dedicada a la construcción de casas en Pilar.</span><span class="renglon">Empezamos hace más de tres décadas y seguimos construyendo con el mismo compromiso:</span></p>
+    <p class="nos-frase">que cada cliente disfrute su obra.</p>
+    <p><span class="renglon">Sabemos que invertir en tu casa es una decisión enorme.</span><span class="renglon">Por eso trabajamos para que el proceso sea tranquilo, transparente y tuyo.</span></p>
+  </div>
+  <div class="ad" id="nosAd">
+    <img src="fotos/nosotros/casa-1200.jpg" srcset="fotos/nosotros/casa-1200.jpg 1200w, fotos/nosotros/casa.jpg 1576w" sizes="100vw" width="1576" height="826" loading="lazy" alt="Casa terminada, con la galería y las reposeras">
+    <img class="ad-antes" src="fotos/nosotros/obra-1200.jpg" srcset="fotos/nosotros/obra-1200.jpg 1200w, fotos/nosotros/obra.jpg 1576w" sizes="100vw" width="1576" height="826" loading="lazy" alt="La misma casa en obra">
+    <span class="ad-linea"></span><span class="ad-mano" aria-hidden="true"></span>
+    <input type="range" min="0" max="100" value="50" aria-label="Deslizar para comparar la obra y la casa terminada">
   </div>
 </section>
 
@@ -266,34 +258,20 @@
   <i class="ti ti-chevron-up"></i>
 </button>
 
-<!-- ══ MODALES DE OBRAS ══ -->
-<div class="modal-overlay" id="modal">
-  <div class="modal">
-    <div class="modal-header">
-      <div>
-        <h3 class="modal-titulo" id="modal-titulo">Casa TT</h3>
-        <p class="modal-meta" id="modal-meta">Pilar · 2025 · Casa nueva</p>
-      </div>
-      <button class="modal-close" onclick="cerrarModal()"><i class="ti ti-x"></i></button>
-    </div>
-    <div class="modal-body">
-
-      <!-- Video (oculto hasta que lo agregues) -->
-      <div class="modal-video" id="modal-video">
-        <video controls>
-          <source id="modal-video-src" src="" type="video/mp4">
-        </video>
-      </div>
-
-      <!-- Foto principal -->
-      <div class="galeria-principal" id="galeria-principal"></div>
-
-      <!-- Miniaturas -->
-      <div class="galeria-thumbs" id="galeria-thumbs"></div>
-
-      <!-- Ficha técnica -->
-      <div class="modal-ficha" id="modal-ficha"></div>
-    </div>
+<!-- ══ LA CASA ABIERTA ══ (la completa sitio.js con datos/obras.json) -->
+<div class="casa" id="casa" role="dialog" aria-modal="true" aria-labelledby="casaNombre" hidden>
+  <div class="casa-barra">
+    <a class="casa-volver" id="casaVolver" href="#obras"><i class="ti ti-arrow-left" aria-hidden="true"></i> Todas las obras</a>
+    <span class="logo-mo logo-chico-texto nav-logo-completo casa-logo" aria-hidden="true"></span>
+  </div>
+  <div id="casaCuerpo"></div>
+  <div class="casa-hablemos">
+    <p>¿Estás pensando en tu casa?</p>
+    <a id="casaWhatsapp" href="https://wa.me/5491125756087" target="_blank" rel="noopener">Hablemos por WhatsApp</a>
+  </div>
+  <div class="casa-pie">
+    <a href="#obras"><i class="ti ti-arrow-left" aria-hidden="true"></i> Todas las obras</a>
+    <a id="casaSiguiente" href="#obras"><span></span><i class="ti ti-arrow-right" aria-hidden="true"></i></a>
   </div>
 </div>
 

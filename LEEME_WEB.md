@@ -13,7 +13,7 @@ Se va completando a medida que se suman mejoras.
 |---|---|
 | `index.html` | Los textos y el orden de las secciones de la página. |
 | `estilos.css` | Colores, tipografías, tamaños y espaciados (el diseño). |
-| `sitio.js` | Lo que se mueve: las obras y testimonios (los lee de `datos/`), la ventana de cada obra, el menú del celular, el formulario que abre WhatsApp. |
+| `sitio.js` | Lo que se mueve: las obras y testimonios (los lee de `datos/`), la página de cada casa con su línea del tiempo, el menú del celular, el formulario que abre WhatsApp. |
 | `datos/obras.json` | Las obras: nombre, año, tipo, fotos… (punto 4). |
 | `datos/testimonios.json` | Los testimonios (punto 5). |
 | `fotos/<obra>/` | Las fotos de cada obra, preparadas con `herramientas/preparar_fotos.py`. |
@@ -100,10 +100,18 @@ Si ninguna tiene, la sección "Nuestras obras" y su link del menú no se muestra
    | `proyecto` | Vacío (`""`) si el proyecto es nuestro. Si es de otro estudio, su nombre: la web muestra "Proyecto: …". |
    | `estudio_instagram` | El usuario de Instagram del estudio (`"@estudio"`), para el link. Opcional. |
    | `permiso_estudio` | Fecha en que el estudio dio permiso (`"DD-MM-AAAA"`). **Si hay `proyecto` y esto está vacío, la obra no se muestra.** |
+   | `permiso_dueno` | Fecha en que el dueño dijo que sí (`"DD-MM-AAAA"`). **Si está vacío, la casa no se muestra en la web**; solo se ve en la computadora de prueba. |
+   | `antes` / `despues` | Opcional: dos fotos desde el mismo lugar, en obra y terminada. Arman la foto que se desliza. La de obra se carga en color: la web la pasa sola a blanco y negro. `texto_antes` es el cartelito ("En obra, marzo de 2025"). |
+   | `proceso` | Opcional: las etapas de la línea del tiempo, en orden: `{ "foto": "…", "etapa": "Muros", "fecha": "2025-03" }`. La última puede ir sin fecha: dice "Final". Si la etapa tiene un video corto, se agrega `"video": "fotos/…/linea-1.mp4"` y en `foto` va la imagen que se ve antes de que arranque. Corre solo, sin sonido. |
+   | `comparaciones` | Opcional: varias fotos que se deslizan. Lista de `{ "antes": "…", "despues": "…", "texto_antes": "Abril de 2024", "texto_despues": "Junio de 2024" }`. Reemplaza a `antes` / `despues`. |
+   | `videos` | Opcional: los videos más largos, con botón para darles play. Lista de `{ "titulo": "La obra en video", "video": "fotos/…/recorrido.mp4" }`. Al lado de cada video va una foto con el mismo nombre (`recorrido.jpg`). |
+   | `fotos_obra` | Opcional: más fotos de la obra, abajo de todo. |
+   | `interior` | Opcional: las fotos de "La casa por dentro". |
    | `video` | Ruta a un video de la obra (`"video/obras/casa-tt.mp4"`), o `""`. |
    | `publicar` | `true` para mostrarla, `false` para ocultarla sin borrarla. |
 
    Cuidado con las comas y las comillas: cada campo termina en coma, salvo el último de la obra.
+   Cada casa se abre en su propia dirección (`…/#casa-ad`), que se puede mandar por WhatsApp. Lo que no tiene fotos no aparece.
 4. Subí el cambio en una rama, mirá la vista previa y hacé el merge (punto 2).
 
 **Agregar una obra nueva a la lista:** copiá un bloque `{ … }` entero de otra obra, pegalo después de la última
@@ -111,6 +119,10 @@ Si ninguna tiene, la sección "Nuestras obras" y su link del menú no se muestra
 
 Reglas firmes: la ubicación es siempre **"Pilar"** (nunca barrio, lote, dirección ni apellido del cliente),
 nunca precios ni m² con números, y las obras de otros estudios necesitan crédito y permiso.
+
+**Obras que se están construyendo hoy:** con `"en_proceso": true` la tarjeta y la casa dicen "En proceso". Se saca cuando la obra se entrega.
+
+**Obras sin foto terminada:** con `"solo_obra": true` y la lista `proceso` (foto, etapa y fecha) la casa se muestra solo con la línea del tiempo. En `fotos` va la última foto de la obra, que es la de la tarjeta. Cuando haya fotos de la casa terminada, se cargan en `fotos` y se saca `solo_obra`.
 
 ---
 
@@ -132,20 +144,13 @@ del menú no se muestran. Para agregar uno, el archivo queda así:
 
 ---
 
-## 6. Cómo poner foto o video de fondo en "Quiénes somos"
+## 6. Cómo cambiar las fotos de "Quiénes somos"
 
-En `index.html`, en la sección `NOSOTROS`, cambiá la línea
-```
-<div class="nos-bg-placeholder"></div>
-```
-por una foto:
-```
-<img class="nos-bg" src="fotos/nosotros.jpg" alt="M.O Construcciones">
-```
-o por un video:
-```
-<video class="nos-bg" autoplay muted loop playsinline src="videos/nosotros.mp4"></video>
-```
+Son dos fotos de la misma casa, sacadas desde el mismo lugar: una en obra y otra terminada. Están en `fotos/nosotros`, cada una en dos tamaños:
+- `obra.jpg` y `obra-1200.jpg` (en blanco y negro)
+- `casa.jpg` y `casa-1200.jpg` (en color)
+
+Para cambiarlas se reemplazan las cuatro, con los mismos nombres. Las dos fotos tienen que tener la misma medida.
 
 ---
 

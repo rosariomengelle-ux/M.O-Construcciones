@@ -21,6 +21,9 @@
 // Reglas firmes (Paso 8): la ubicación es siempre "Pilar"; una obra de otro estudio solo se
 // muestra con su permiso; un testimonio solo se muestra si es real y tiene permiso.
 const MIN_FOTOS = 3;
+// En la computadora de prueba (localhost) se ven también las obras que todavía esperan un permiso.
+const PRUEBA = ['localhost', '127.0.0.1'].includes(location.hostname);
+const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 let obras = {};
 
 function versionChica(foto) {           // fotos/casa/01.jpg → fotos/casa/01-1200.jpg
@@ -32,11 +35,15 @@ function obraValida(o) {
   if (o.ubicacion && o.ubicacion !== 'Pilar') {
     console.warn(`Obra "${o.nombre_publico}": ubicación "${o.ubicacion}" no permitida, se muestra "Pilar".`);
   }
-  if (o.proyecto && !o.permiso_estudio) {
+  if ('permiso_dueno' in o && !o.permiso_dueno && !PRUEBA) return false;   // falta el sí del dueño
+  if (o.proyecto && !o.permiso_estudio && !PRUEBA) {
     console.warn(`Obra "${o.nombre_publico}": es de ${o.proyecto} y no tiene permiso_estudio, no se muestra.`);
     return false;
   }
-  if (!Array.isArray(o.fotos) || o.fotos.length < MIN_FOTOS) return false;
+  if (!Array.isArray(o.fotos) || !o.fotos.length) return false;
+  // Las obras que todavía no tienen foto terminada (solo_obra) cuentan las de la línea del tiempo
+  const cuantas = o.fotos.length + (o.interior || []).length + (o.solo_obra ? o.proceso.length - 1 : 0);
+  if (cuantas < MIN_FOTOS && !PRUEBA) return false;
   return true;
 }
 
@@ -51,12 +58,9 @@ function mostrarSeccion(id, visible) {
 }
 
 function tarjetaObra(o) {
-  const card = document.createElement('div');
+  const card = document.createElement('a');
   card.className = 'obra-card reveal';
-  card.tabIndex = 0;
-  card.setAttribute('role', 'button');
-  card.onclick = () => abrirObra(o.slug);
-  card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirObra(o.slug); } };
+  card.href = '#' + o.slug;
 
   const img = document.createElement('img');
   img.className = 'obra-img';
@@ -64,27 +68,19 @@ function tarjetaObra(o) {
   img.src = versionChica(o.fotos[0]);
   img.srcset = `${versionChica(o.fotos[0])} 1200w, ${o.fotos[0]} 2400w`;
   img.sizes = '(max-width: 768px) 100vw, 50vw';
-  img.alt = `${o.nombre_publico}, ${o.tipo.toLowerCase()} en Pilar`;
+  img.alt = `${o.nombre_publico}, ${o.solo_obra ? 'en obra' : 'terminada'}`;
   card.appendChild(img);
 
-  if (o.destacada) {
-    const tag = document.createElement('span');
-    tag.className = 'obra-tag';
-    tag.textContent = 'Destacada';
-    card.appendChild(tag);
-  }
   const ov = document.createElement('div');
   ov.className = 'obra-overlay';
   const nom = document.createElement('p');
   nom.className = 'obra-nombre';
   nom.textContent = o.nombre_publico;
-  const meta = document.createElement('p');
-  meta.className = 'obra-meta';
-  meta.textContent = ['Pilar', o.anio, o.tipo].filter(Boolean).join(' · ');
   const ver = document.createElement('span');
   ver.className = 'obra-ver';
-  ver.innerHTML = 'Ver proyecto <i class="ti ti-arrow-right"></i>';
-  ov.append(nom, meta, ver);
+  ver.innerHTML = (o.solo_obra ? 'Ver la obra' : o.proceso && o.proceso.length ? 'Ver la obra y la casa' : 'Ver la casa') + ' <i class="ti ti-arrow-right" aria-hidden="true"></i>';
+  if (o.en_proceso) ov.appendChild(el('span', 'en-proceso', 'En proceso'));   // obra que se está construyendo hoy
+  ov.append(nom, ver);
   card.appendChild(ov);
   return card;
 }
@@ -104,6 +100,7 @@ async function cargarObras() {
   validas.forEach(o => grid.appendChild(tarjetaObra(o)));
   mostrarSeccion('obras', validas.length > 0);
   grid.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  segunDireccion();                          // si el link ya trae una casa (…/#casa-ad), se abre
 }
 
 async function cargarTestimonios() {
@@ -139,89 +136,231 @@ async function cargarTestimonios() {
   grid.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 }
 
-function fotoGrande(gp, foto, alt) {
-  gp.innerHTML = '';
-  const img = document.createElement('img');
-  img.src = foto;
-  img.alt = alt;
-  img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
-  gp.appendChild(img);
+// ══ La casa abierta ══
+// Cada casa tiene su dirección (…/#casa-ad): se puede mandar por WhatsApp y el botón "atrás" vuelve a las obras.
+function el(tag, clase, texto) {
+  const e = document.createElement(tag);
+  if (clase) e.className = clase;
+  if (texto) e.textContent = texto;
+  return e;
 }
 
-function abrirObra(slug) {
-  const o = obras[slug];
-  if (!o) return;
-  document.getElementById('modal-titulo').textContent = o.nombre_publico;
-  document.getElementById('modal-meta').textContent = ['Pilar', o.anio, o.tipo].filter(Boolean).join(' · ');
+function fotoCasa(ruta, alt, sizes) {
+  const img = el('img');
+  img.src = versionChica(ruta);
+  img.srcset = `${versionChica(ruta)} 1200w, ${ruta} 2400w`;
+  img.sizes = sizes || '100vw';
+  img.alt = alt;
+  return img;
+}
 
-  // Fotos: la grande en 2400 px, las miniaturas en 1200 px
-  const gp = document.getElementById('galeria-principal');
-  const gt = document.getElementById('galeria-thumbs');
-  gt.innerHTML = '';
-  fotoGrande(gp, o.fotos[0], `${o.nombre_publico}, foto 1`);
-  o.fotos.forEach((f, i) => {
-    const t = document.createElement('button');
-    t.type = 'button';
-    t.className = 'thumb' + (i === 0 ? ' active' : '');
-    t.setAttribute('aria-label', `Ver foto ${i + 1}`);
-    const ti = document.createElement('img');
-    ti.src = versionChica(f);
-    ti.alt = '';
-    ti.loading = 'lazy';
-    t.appendChild(ti);
-    t.onclick = () => {
-      fotoGrande(gp, f, `${o.nombre_publico}, foto ${i + 1}`);
-      gt.querySelectorAll('.thumb').forEach(x => x.classList.remove('active'));
-      t.classList.add('active');
-    };
-    gt.appendChild(t);
+// Le avisa a la página la proporción real de la foto, para mostrarla entera
+function proporcion(img, caja) {
+  img.addEventListener('load', () => caja.style.setProperty('--r', img.naturalWidth / img.naturalHeight));
+}
+
+function fechaLarga(f) {                     // "2025-03" → "Marzo de 2025"
+  const [a, m] = (f || '').split('-');
+  return m ? `${MESES[m - 1]} de ${a}` : '';
+}
+function fechaCorta(f) {                     // "2025-03" → "Mar 25"
+  const [a, m] = (f || '').split('-');
+  return m ? `${MESES[m - 1].slice(0, 3)} ${a.slice(2)}` : 'Final';
+}
+
+// La misma vista en obra y terminada: se desliza
+function antesDespues(o, par) {
+  const caja = el('div', 'ad');
+  const antes = fotoCasa(par.antes, `${o.nombre_publico}: ${par.texto_antes || 'en obra'}`);
+  antes.className = 'ad-antes';
+  proporcion(antes, caja);
+  const barra = el('input');
+  barra.type = 'range'; barra.min = 0; barra.max = 100; barra.value = 50;
+  barra.setAttribute('aria-label', `Deslizar para comparar: ${par.texto_antes || 'En obra'} y ${par.texto_despues || 'Terminada'}`);
+  barra.oninput = () => caja.style.setProperty('--x', barra.value + '%');
+  const mano = el('span', 'ad-mano');
+  mano.setAttribute('aria-hidden', 'true');
+  caja.append(fotoCasa(par.despues, `${o.nombre_publico}: ${par.texto_despues || 'terminada'}`), antes, el('span', 'ad-linea'), mano,
+    el('span', 'ad-texto ad-izq', par.texto_antes || 'En obra'), el('span', 'ad-texto ad-der', par.texto_despues || 'Terminada'), barra);
+  return caja;
+}
+
+// Video corto de una etapa: sin sonido, corre solo mientras se lo ve y se frena al pasar a otra fecha
+const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
+const videosEnVista = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
+  if (isIntersecting && !sinMovimiento.matches) v.play().catch(() => { v.controls = true; });
+  else v.pause();
+}), { threshold: 0.6 });
+function videoEtapa(p, texto) {
+  const v = el('video');
+  v.muted = v.loop = v.playsInline = true;
+  v.preload = 'none'; v.poster = p.foto; v.src = p.video;
+  v.width = 960; v.height = 540;
+  v.controls = sinMovimiento.matches;
+  v.setAttribute('aria-label', 'Video: ' + texto);
+  videosEnVista.observe(v);
+  return v;
+}
+
+// Línea del tiempo de costado: se pasan las fotos y videos o se toca una fecha
+function lineaDeTiempo(o) {
+  const caja = el('div', 'linea');
+  const cinta = el('div', 'linea-fotos');
+  cinta.tabIndex = 0;
+  cinta.setAttribute('role', 'group');
+  cinta.setAttribute('aria-label', 'Fotos y videos de la obra, por etapa');
+  const n = o.proceso.length;
+  const eje = el('div', 'linea-eje' + (n > 6 ? ' muchas' : '') + (n > 8 ? ' largo' : ''));
+  const riel = el('div', 'linea-riel');       // con muchas fechas, el eje también se corre de costado
+  eje.style.setProperty('--n', o.proceso.length);
+  const pie = el('div', 'linea-pie');
+  pie.setAttribute('aria-live', 'polite');
+  const etapa = el('p', 'linea-etapa'), fecha = el('p', 'linea-fecha');
+  pie.append(etapa, fecha);
+  const nombres = o.proceso.map(p => [p.etapa, fechaLarga(p.fecha)].filter(Boolean).join(', '));
+  const fotos = o.proceso.map((p, i) => p.video ? videoEtapa(p, nombres[i]) : fotoCasa(p.foto, nombres[i], '(max-width: 768px) 85vw, 900px'));
+  const medio = f => f.offsetLeft + f.offsetWidth / 2 - cinta.clientWidth / 2;
+  const puntos = o.proceso.map((p, i) => {
+    const b = el('button', '', fechaCorta(p.fecha));
+    b.type = 'button';
+    b.setAttribute('aria-label', nombres[i]);
+    b.onclick = () => cinta.scrollTo({ left: medio(fotos[i]), behavior: 'smooth' });
+    return b;
   });
+  let actual = -1;
+  const marcar = () => {
+    let k = 0;
+    fotos.forEach((f, i) => { if (Math.abs(medio(f) - cinta.scrollLeft) < Math.abs(medio(fotos[k]) - cinta.scrollLeft)) k = i; });
+    if (k === actual) return;
+    actual = k;
+    puntos.forEach((b, i) => {
+      b.classList.toggle('ya', i <= k);
+      b.classList.toggle('es', i === k);
+      if (i === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    eje.style.setProperty('--k', k);
+    riel.scrollTo({ left: puntos[k].offsetLeft + puntos[k].offsetWidth / 2 - riel.clientWidth / 2, behavior: 'smooth' });
+    etapa.textContent = o.proceso[k].etapa;
+    fecha.textContent = fechaLarga(o.proceso[k].fecha);
+  };
+  cinta.onscroll = marcar;
+  cinta.onkeydown = e => {
+    const paso = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (paso && fotos[actual + paso]) { e.preventDefault(); puntos[actual + paso].click(); }
+  };
+  cinta.append(...fotos);
+  eje.append(...puntos);
+  riel.append(eje);
+  caja.append(cinta, riel, pie);
+  requestAnimationFrame(marcar);
+  return caja;
+}
 
-  // Video
-  const mv = document.getElementById('modal-video');
-  if (o.video) {
-    document.getElementById('modal-video-src').src = o.video;
-    mv.querySelector('video').load();
-    mv.style.display = 'block';
+function parte(titulo, contenido) {
+  const s = el('section', 'casa-parte');
+  s.append(el('h3', '', titulo), contenido);
+  return s;
+}
+
+function galeria(o, fotos, queEs) {
+  const g = el('div', 'casa-fotos');
+  fotos.forEach((f, i) => {
+    const img = fotoCasa(f, `${o.nombre_publico}, ${queEs} ${i + 1}`, '(max-width: 768px) 100vw, 60vw');
+    img.loading = 'lazy';
+    proporcion(img, img);
+    g.appendChild(img);
+  });
+  return g;
+}
+
+const casa = document.getElementById('casa');
+let volverA = null;                          // la tarjeta desde donde se abrió
+
+function abrirObra(o) {
+  const cuerpo = document.getElementById('casaCuerpo');
+  const conProceso = Array.isArray(o.proceso) && o.proceso.length > 1;
+  const conInterior = Array.isArray(o.interior) && o.interior.length > 0;
+  cuerpo.innerHTML = '';
+  const titulo = el('h2', 'casa-nombre', o.nombre_publico);
+  titulo.id = 'casaNombre';
+  cuerpo.appendChild(titulo);
+  if (o.en_proceso) cuerpo.appendChild(el('p', 'en-proceso', 'En proceso'));
+
+  let finales = o.fotos;
+  const pares = o.comparaciones || (o.antes && o.despues ? [o] : []);
+  if (pares.length) {
+    pares.forEach(p => cuerpo.appendChild(antesDespues(o, p)));
+    if (o.solo_obra) finales = o.fotos.slice(1);   // la portada ya se vio en la tarjeta
+  } else if (o.solo_obra) {                  // sin foto terminada: se entra directo a la línea del tiempo
+    finales = o.fotos.slice(1);
   } else {
-    mv.style.display = 'none';
+    const tapa = fotoCasa(o.fotos[0], `${o.nombre_publico}, terminada`);
+    tapa.className = 'casa-tapa';
+    cuerpo.appendChild(tapa);
+    finales = o.fotos.slice(1);
+  }
+  if (conProceso) cuerpo.appendChild(parte('La obra', lineaDeTiempo(o)));
+  (o.videos || []).forEach(({ titulo, video }) => {
+    const v = el('video', 'casa-recorrido');
+    v.controls = v.playsInline = true;
+    v.preload = 'none'; v.poster = video.replace(/\.mp4$/i, '.jpg'); v.src = video;
+    v.width = 1280; v.height = 720;
+    v.setAttribute('aria-label', `${titulo}, ${o.nombre_publico}`);
+    cuerpo.appendChild(parte(titulo, v));
+  });
+  if (conInterior) {
+    cuerpo.appendChild(parte('La casa por dentro', galeria(o, o.interior, 'interior')));
+    finales = finales.filter(f => f !== o.fotos[0]);   // la portada ya es una foto de adentro
+  }
+  if (finales.length) cuerpo.appendChild(parte(o.solo_obra ? 'Más fotos' : 'La casa terminada', galeria(o, finales, 'foto')));
+  if (o.fotos_obra && o.fotos_obra.length) cuerpo.appendChild(parte('Fotos de la obra', galeria(o, o.fotos_obra, 'foto de obra')));
+  if (o.video) {
+    const v = el('video', 'casa-video');
+    v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.src = o.video;
+    cuerpo.appendChild(v);
+  }
+  if (o.proyecto && o.permiso_estudio) {     // crédito del estudio: regla firme cuando el proyecto es de otro
+    const c = el('p', 'casa-credito', 'Proyecto: ');
+    const n = el(o.estudio_instagram ? 'a' : 'span', '', o.proyecto);
+    if (o.estudio_instagram) {
+      n.href = 'https://www.instagram.com/' + o.estudio_instagram.replace(/^@/, '');
+      n.target = '_blank'; n.rel = 'noopener';
+    }
+    c.appendChild(n);
+    cuerpo.appendChild(c);
   }
 
-  // Ficha
-  const mf = document.getElementById('modal-ficha');
-  mf.innerHTML = '';
-  const ficha = [['Año', o.anio], ['Ubicación', 'Pilar'], ['Tipo', o.tipo]];
-  if (o.proyecto) ficha.push(['Proyecto', o.proyecto]);
-  ficha.filter(([, v]) => v).forEach(([k, v]) => {
-    const item = document.createElement('div');
-    item.className = 'ficha-item';
-    const l = document.createElement('span');
-    l.className = 'ficha-label';
-    l.textContent = k;
-    const val = document.createElement(k === 'Proyecto' && o.estudio_instagram ? 'a' : 'span');
-    val.className = 'ficha-valor';
-    val.textContent = v;
-    if (val.tagName === 'A') {
-      val.href = 'https://www.instagram.com/' + o.estudio_instagram.replace(/^@/, '');
-      val.target = '_blank';
-      val.rel = 'noopener';
-    }
-    item.append(l, val);
-    mf.appendChild(item);
-  });
+  document.getElementById('casaWhatsapp').href = 'https://wa.me/5491125756087?text=' +
+    encodeURIComponent(`Hola, vi la ${o.nombre_publico} en la página y quería hacer una consulta.`);
+  const lista = Object.values(obras), sig = lista[(lista.indexOf(o) + 1) % lista.length];
+  const s = document.getElementById('casaSiguiente');
+  s.hidden = sig === o;
+  s.href = '#' + sig.slug;
+  s.firstChild.textContent = sig.nombre_publico + ' ';
 
-  document.getElementById('modal').classList.add('open');
+  casa.hidden = false;
+  casa.scrollTop = 0;
   document.body.style.overflow = 'hidden';
+  document.getElementById('casaVolver').focus({ preventScroll: true });
 }
 
-function cerrarModal() {
-  document.getElementById('modal').classList.remove('open');
+function cerrarObra() {
+  if (casa.hidden) return;
+  casa.hidden = true;
+  document.getElementById('casaCuerpo').innerHTML = '';
   document.body.style.overflow = '';
+  const t = volverA && document.querySelector(`.obra-card[href="#${volverA}"]`);
+  if (t) { t.scrollIntoView({ block: 'center', behavior: 'instant' }); t.focus({ preventScroll: true }); }
+  volverA = null;
 }
-document.getElementById('modal').addEventListener('click', function(e) {
-  if (e.target === this) cerrarModal();
-});
-document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarModal(); });
+
+function segunDireccion() {
+  const slug = decodeURIComponent(location.hash.slice(1));
+  if (Object.hasOwn(obras, slug)) { volverA = slug; abrirObra(obras[slug]); } else cerrarObra();
+}
+window.addEventListener('hashchange', segunDireccion);
+function volverAObras() { location.hash = 'obras'; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !casa.hidden) volverAObras(); });
 
 // Botón "Hablemos" de arquitectos: deja elegido "Arquitecto / Estudio" en el formulario
 function elegirArquitecto() {
@@ -310,3 +449,50 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 cargarObras();
 cargarTestimonios();
+
+// ══ Quiénes somos: la casa en obra y terminada ══
+// Se desliza con el dedo o el mouse. La primera vez que aparece se corre sola, para que se note.
+(() => {
+  const caja = document.getElementById('nosAd');
+  if (!caja) return;
+  const barra = caja.querySelector('input');
+  let anim = 0, tocado = false, abajo = false;
+  const pon = v => {
+    const x = Math.max(0, Math.min(100, v));
+    caja.style.setProperty('--x', x + '%');
+    barra.value = x;
+  };
+  const mover = e => { const b = caja.getBoundingClientRect(); pon((e.clientX - b.left) / b.width * 100); };
+  const frenar = () => { tocado = true; cancelAnimationFrame(anim); };
+  caja.addEventListener('pointerdown', e => {
+    frenar(); abajo = true;
+    if (e.pointerType === 'mouse') { mover(e); caja.setPointerCapture(e.pointerId); }
+  });
+  caja.addEventListener('pointermove', e => { if (abajo) mover(e); });
+  caja.addEventListener('pointerup', e => { if (abajo) mover(e); abajo = false; });
+  caja.addEventListener('pointercancel', () => { abajo = false; });
+  barra.addEventListener('input', () => { frenar(); pon(+barra.value); });
+  pon(50);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const pasos = [[0, 50], [500, 50], [1500, 94], [2000, 94], [3900, 6], [4600, 6], [5600, 50]];   // [milisegundos, posición]
+  const correr = inicio => {
+    const cuadro = ahora => {
+      if (tocado) return;
+      const m = ahora - inicio;
+      let i = 1;
+      while (i < pasos.length - 1 && m > pasos[i][0]) i++;
+      const [ta, va] = pasos[i - 1], [tb, vb] = pasos[i];
+      const k = Math.max(0, Math.min(1, (m - ta) / (tb - ta)));
+      pon(va + (vb - va) * k * k * (3 - 2 * k));
+      if (m < pasos[pasos.length - 1][0]) anim = requestAnimationFrame(cuadro);
+    };
+    anim = requestAnimationFrame(cuadro);
+  };
+  const mira = new IntersectionObserver(v => {
+    if (!v[0].isIntersecting) return;
+    mira.disconnect();
+    if (!tocado) correr(performance.now());
+  }, { threshold: 0.6 });
+  mira.observe(caja);
+})();
