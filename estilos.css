@@ -365,7 +365,7 @@ body {
 
 .obras-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 10px;
   margin-top: 2rem;
 }
@@ -374,15 +374,14 @@ body {
   border-radius: 2px; display: block; text-decoration: none;
   background: #323230;
 }
-.obra-card:first-child { grid-column: span 2; grid-row: span 2; }
-.obra-card:first-child .obra-img { height: 590px; }
-.obra-card:not(:first-child) .obra-img { height: 290px; }
-.obra-card:nth-child(5):last-child { grid-column: span 2; }   /* con cinco casas no queda un hueco */
-.obra-card:nth-child(4):last-child { grid-column: span 3; }   /* con cuatro, la última ocupa todo el ancho */
-.obra-card:nth-child(4):last-child .obra-img { height: 420px; }
+/* Todas a 16:9, como salen del drone: la foto se ve entera. Las filas se completan solas según cuántas casas haya */
+.obra-card { grid-column: span 2; }
+.obra-card:first-child:nth-last-child(3n) { grid-column: span 4; grid-row: span 2; }
+.obra-card:first-child:nth-last-child(3n+2), .obra-card:first-child:nth-last-child(3n+2) + .obra-card { grid-column: span 3; }
+.obra-card:first-child:nth-last-child(3n+1), .obra-card:first-child:nth-last-child(3n+1) ~ .obra-card:nth-child(-n+4) { grid-column: span 3; }
 
 .obra-img {
-  width: 100%; display: block;
+  width: 100%; height: 100%; aspect-ratio: 16 / 9; display: block;
   object-fit: cover;
   transition: transform 0.6s ease;
 }
@@ -405,7 +404,7 @@ body {
   font-family: 'Cormorant Garamond', serif;
   font-size: 28px; font-weight: 400; line-height: 1.1; color: #F0F0EE;
 }
-.obra-card:first-child .obra-nombre { font-size: 42px; }
+.obra-card:first-child .obra-nombre { font-size: 36px; }
 .obra-ver {
   display: inline-flex; align-items: center; gap: 6px;
   font-size: 15px; color: #F0F0EE; margin-top: 4px;
@@ -563,16 +562,12 @@ body {
   font-family: 'Cormorant Garamond', serif; font-weight: 400; line-height: 1.1; color: var(--tierra-oscuro);
 }
 .casa-nombre { font-size: 72px; font-weight: 300; padding: 2.25rem 2.5rem 1.75rem; }
-.casa-tapa { display: block; width: 100%; height: min(75vh, 760px); object-fit: cover; }
+.casa-tapa { display: block; width: auto; height: auto; max-width: 100%; max-height: 88vh; margin: 0 auto; }   /* entera, sin recortar */
 .casa-parte { padding: 4.5rem 2.5rem 0; }
 .casa-parte h3 { font-size: 44px; margin-bottom: 1.5rem; }
-.casa-fotos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
-.casa-fotos img { width: 100%; height: 440px; object-fit: cover; border-radius: 2px; grid-column: span 3; }
-.casa-fotos img:only-child { grid-column: span 6; height: 640px; }
-.casa-fotos img:nth-child(3):last-child { grid-column: span 6; height: 600px; }
-.casa-fotos img:first-child:nth-last-child(5) { grid-column: span 4; height: 560px; }      /* cinco: dos arriba, tres abajo */
-.casa-fotos img:first-child:nth-last-child(5) + img { grid-column: span 2; height: 560px; }
-.casa-fotos img:first-child:nth-last-child(5) ~ img:nth-child(n+3) { grid-column: span 2; height: 330px; }
+/* Fotos enteras: --r es la proporción de cada una (la pone sitio.js) y así las de una misma fila quedan a la misma altura */
+.casa-fotos { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 12px; }
+.casa-fotos img { --r: 1.78; flex: var(--r) 1 calc(var(--r) * 280px); min-width: 0; max-width: calc(var(--r) * 88vh); height: auto; border-radius: 2px; }
 .casa-video { display: block; width: calc(100% - 5rem); margin: 4.5rem 2.5rem 0; }
 .casa-credito { padding: 2rem 2.5rem 0; font-size: 17px; color: var(--texto-secundario); }
 .casa-credito a { text-decoration: underline; text-underline-offset: 4px; }
@@ -585,7 +580,7 @@ body {
 .casa-pie { display: flex; justify-content: space-between; padding: 1.5rem 2.5rem 2.5rem; }
 
 /* La misma vista, en obra y terminada */
-.ad { --x: 50%; position: relative; height: min(75vh, 760px); overflow: hidden; background: #323230; }
+.ad { --x: 50%; --r: 1.91; position: relative; aspect-ratio: var(--r); max-width: calc(var(--r) * 88vh); margin: 0 auto; overflow: hidden; background: #323230; }
 .ad img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ad .ad-antes { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
 .ad-linea { position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; margin-left: -1.5px; background: #fff; }
@@ -605,9 +600,9 @@ body {
 
 /* Línea del tiempo de costado */
 .linea { margin: 0 -2.5rem; }
-.linea-fotos { --foto: min(900px, 72vw); position: relative; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 calc((100% - var(--foto)) / 2); scrollbar-width: none; }
+.linea-fotos { --foto: min(900px, 72vw); position: relative; display: flex; align-items: center; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 calc((100% - var(--foto)) / 2); scrollbar-width: none; }
 .linea-fotos::-webkit-scrollbar { display: none; }
-.linea-fotos img { flex: 0 0 var(--foto); width: var(--foto); height: 520px; object-fit: cover; scroll-snap-align: center; border-radius: 2px; }
+.linea-fotos img { flex: 0 0 var(--foto); width: var(--foto); height: auto; max-height: 80vh; object-fit: contain; scroll-snap-align: center; border-radius: 2px; }
 .linea-eje { --k: 0; position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); max-width: 900px; margin: 1.25rem auto 0; }
 .linea-eje::before, .linea-eje::after { content: ''; position: absolute; top: 21px; left: calc(50% / var(--n)); height: 2px; background: #d3d3d0; width: calc(100% / var(--n) * (var(--n) - 1)); }
 .linea-eje::after { background: var(--tierra-oscuro); width: calc(100% / var(--n) * var(--k)); transition: width 0.3s; }
@@ -799,17 +794,9 @@ body {
   .section { padding: 3rem 1.25rem; }
   .sec-title { font-size: 24px; }
 
-  .obras-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
-  .obra-card:first-child { grid-column: span 2; }
-  .obra-card:first-child .obra-img { height: 270px; }
-  .obra-card:not(:first-child) .obra-img { height: 178px; }
-  .obra-card:nth-child(5):last-child { grid-column: auto; }
-  .obra-card:nth-child(4):last-child { grid-column: span 2; }
-  .obra-card:nth-child(4):last-child .obra-img { height: 210px; }
+  .obras-grid { display: flex; flex-direction: column; gap: 10px; }   /* una debajo de otra, enteras */
   .obra-overlay { padding: 0.8rem; }
-  .obra-nombre { font-size: 24px; }
-  .obra-card:first-child .obra-nombre { font-size: 32px; }
-  .obra-ver { font-size: 13.5px; gap: 4px; }
+  .obra-nombre, .obra-card:first-child .obra-nombre { font-size: 30px; }
 
   .nos-section { min-height: auto; }
   .nos-contenido { grid-template-columns: 1fr; }
@@ -827,16 +814,14 @@ body {
   .casa-barra { height: 56px; padding: 0 1.25rem; }
   .casa .casa-logo { height: 28px; }
   .casa-nombre { font-size: 46px; padding: 1.25rem 1.25rem 1.1rem; }
-  .casa-tapa, .ad { height: 350px; }
   .ad-texto { font-size: 13.5px; bottom: 12px; padding: 6px 10px; }
   .ad-izq { left: 12px; } .ad-der { right: 12px; }
   .casa-parte { padding: 2.75rem 1.25rem 0; }
   .casa-parte h3 { font-size: 34px; margin-bottom: 1rem; }
   .casa-fotos { display: flex; flex-direction: column; gap: 8px; }
-  .casa .casa-fotos img { height: auto; max-height: 460px; }
+  .casa .casa-fotos img { flex: none; width: 100%; max-width: none; }
   .linea { margin: 0 -1.25rem; }
   .linea-fotos { --foto: calc(100vw - 2.5rem - 14px); gap: 8px; }
-  .linea-fotos img { height: 300px; }
   .linea-eje { margin: 1rem 0.75rem 0; }
   .linea button { font-size: 14px; }
   .linea-etapa { font-size: 30px; }

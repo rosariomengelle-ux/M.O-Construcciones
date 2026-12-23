@@ -151,6 +151,11 @@ function fotoCasa(ruta, alt, sizes) {
   return img;
 }
 
+// Le avisa a la página la proporción real de la foto, para mostrarla entera
+function proporcion(img, caja) {
+  img.addEventListener('load', () => caja.style.setProperty('--r', img.naturalWidth / img.naturalHeight));
+}
+
 function fechaLarga(f) {                     // "2025-03" → "Marzo de 2025"
   const [a, m] = (f || '').split('-');
   return m ? `${MESES[m - 1]} de ${a}` : '';
@@ -165,6 +170,7 @@ function antesDespues(o) {
   const caja = el('div', 'ad');
   const antes = fotoCasa(o.antes, `${o.nombre_publico} en obra`);
   antes.className = 'ad-antes';
+  proporcion(antes, caja);
   const barra = el('input');
   barra.type = 'range'; barra.min = 0; barra.max = 100; barra.value = 50;
   barra.setAttribute('aria-label', 'Deslizar para comparar la obra y la casa terminada');
@@ -236,6 +242,7 @@ function galeria(o, fotos, queEs) {
   fotos.forEach((f, i) => {
     const img = fotoCasa(f, `${o.nombre_publico}, ${queEs} ${i + 1}`, '(max-width: 768px) 100vw, 60vw');
     img.loading = 'lazy';
+    proporcion(img, img);
     g.appendChild(img);
   });
   return g;
