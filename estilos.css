@@ -421,17 +421,6 @@ body {
 }
 .ver-todo:hover { color: var(--tierra-oscuro); }
 
-/* ── NOSOTROS ── */
-
-.nos-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
-.pill {
-  display: flex; align-items: center; gap: 6px;
-  padding: 6px 14px; border-radius: 20px;
-  border: 0.5px solid var(--borde-medio);
-  font-size: 12px; color: var(--tierra-medio);
-  letter-spacing: 0.3px;
-}
-
 /* ── TESTIMONIOS ── */
 .t-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 1.5rem; }
 .t-card {
@@ -650,66 +639,15 @@ body {
 .back-top:hover { background: var(--tierra-oscuro); }
 .back-top i { font-size: 18px; color: #F0F0EE; }
 
-/* ── NOSOTROS REDISEÑADO ── */
-.nos-section {
-  position: relative; min-height: 520px; overflow: hidden;
-}
-.nos-bg-placeholder {
-  position: absolute; inset: 0; z-index: 0;
-  background: repeating-linear-gradient(160deg, #6C6C6A 0px, #3B3B39 40px, #5A5A58 80px);
-}
-.nos-bg {
-  position: absolute; inset: 0; z-index: 0;
-  width: 100%; height: 100%; object-fit: cover;
-}
-.nos-overlay {
-  position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(
-    to right,
-    rgba(16,16,14,0.05) 0%,
-    rgba(16,16,14,0.25) 35%,
-    rgba(16,16,14,0.65) 60%,
-    rgba(16,16,14,0.78) 100%
-  );
-}
-.nos-contenido {
-  position: relative; z-index: 2;
-  display: grid; grid-template-columns: 1fr 1fr;
-  min-height: 520px; align-items: center;
-}
-.nos-lado-izq { min-height: 520px; }
-.nos-lado-der {
-  padding: 4rem 3rem 4rem 2rem;
-  display: flex; flex-direction: column; justify-content: center;
-}
-.nos-stat {
-  font-family: 'Jost', sans-serif;
-  font-size: 14px; font-weight: 400;
-  color: rgba(235,235,233,0.7); letter-spacing: 0.5px;
-  margin-bottom: 2rem; margin-top: 1.5rem;
-  display: flex; align-items: baseline; gap: 8px;
-  border-left: 2px solid rgba(171,171,169,0.5);
-  padding-left: 14px;
-}
-.nos-stat-num {
-  font-size: 36px; font-weight: 300;
-  color: #ABABA9; line-height: 1;
-}
-.nos-texto-intro {
-  font-size: 14px; color: rgba(235,235,233,0.65);
-  line-height: 1.75; margin-bottom: 0.5rem;
-}
-.nos-texto-dest {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 19px; font-style: italic; font-weight: 300;
-  color: #EBEBE9; line-height: 1.4;
-  margin-bottom: 1.5rem; display: block;
-}
-.nos-div { height: 0.5px; background: rgba(171,171,169,0.2); margin-bottom: 1.5rem; }
-.nos-texto-sec {
-  font-size: 13px; color: rgba(235,235,233,0.5);
-  line-height: 1.75; margin-bottom: 2rem;
-}
+/* ── NOSOTROS ── la casa en obra y terminada, y el texto centrado (medidas elegidas por Rosario) */
+.nos-section { background: var(--fondo); color: #3b3b39; scroll-margin-top: 80px; }
+.nos-section .ad { --r: 1.908; }
+.nos-titulo { padding: 16px 24px 0; font: 400 11px/1.5 Jost, sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #6C6C6A; }
+.nos-texto { max-width: 640px; margin: 0 auto; padding: 20px 26px 72px; text-align: center; font-size: 16px; line-height: 1.5; }
+.nos-texto p { text-wrap: balance; }
+.nos-anios { margin-bottom: 12px; }
+.nos-anios span { font-size: 2.4em; font-weight: 300; line-height: 1; margin-right: 5px; }
+.nos-texto .nos-frase { margin: 40px 0; font: italic 400 32px/1.15 'Cormorant Garamond', serif; color: var(--tierra-oscuro); }
 
 /* ── SCROLL REVEAL ── */
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
@@ -798,10 +736,13 @@ body {
   .obra-overlay { padding: 0.8rem; }
   .obra-nombre, .obra-card:first-child .obra-nombre { font-size: 30px; }
 
-  .nos-section { min-height: auto; }
-  .nos-contenido { grid-template-columns: 1fr; }
-  .nos-lado-izq { display: none; }
-  .nos-lado-der { padding: 3rem 1.5rem; }
+  .nos-section .ad-mano { transform: scale(0.82); }
+  .nos-section { scroll-margin-top: 56px; }
+  .nos-titulo { padding: 14px 16px 0; font-size: 9px; }
+  .nos-texto { padding: 30px 26px 64px; font-size: 15px; }
+  .nos-anios { margin-bottom: 25px; }
+  .nos-anios span { font-size: 2.13em; }
+  .nos-texto .nos-frase { margin: 30px 0 32px; font-size: 25px; }
 
   .t-grid { grid-template-columns: 1fr; gap: 10px; }
 

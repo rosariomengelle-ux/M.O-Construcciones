@@ -137,20 +137,13 @@ del menú no se muestran. Para agregar uno, el archivo queda así:
 
 ---
 
-## 6. Cómo poner foto o video de fondo en "Quiénes somos"
+## 6. Cómo cambiar las fotos de "Quiénes somos"
 
-En `index.html`, en la sección `NOSOTROS`, cambiá la línea
-```
-<div class="nos-bg-placeholder"></div>
-```
-por una foto:
-```
-<img class="nos-bg" src="fotos/nosotros.jpg" alt="M.O Construcciones">
-```
-o por un video:
-```
-<video class="nos-bg" autoplay muted loop playsinline src="videos/nosotros.mp4"></video>
-```
+Son dos fotos de la misma casa, sacadas desde el mismo lugar: una en obra y otra terminada. Están en `fotos/nosotros`, cada una en dos tamaños:
+- `obra.jpg` y `obra-1200.jpg` (en blanco y negro)
+- `casa.jpg` y `casa-1200.jpg` (en color)
+
+Para cambiarlas se reemplazan las cuatro, con los mismos nombres. Las dos fotos tienen que tener la misma medida.
 
 ---
 

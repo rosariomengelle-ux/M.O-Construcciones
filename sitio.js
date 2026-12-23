@@ -410,3 +410,50 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 cargarObras();
 cargarTestimonios();
+
+// ══ Quiénes somos: la casa en obra y terminada ══
+// Se desliza con el dedo o el mouse. La primera vez que aparece se corre sola, para que se note.
+(() => {
+  const caja = document.getElementById('nosAd');
+  if (!caja) return;
+  const barra = caja.querySelector('input');
+  let anim = 0, tocado = false, abajo = false;
+  const pon = v => {
+    const x = Math.max(0, Math.min(100, v));
+    caja.style.setProperty('--x', x + '%');
+    barra.value = x;
+  };
+  const mover = e => { const b = caja.getBoundingClientRect(); pon((e.clientX - b.left) / b.width * 100); };
+  const frenar = () => { tocado = true; cancelAnimationFrame(anim); };
+  caja.addEventListener('pointerdown', e => {
+    frenar(); abajo = true;
+    if (e.pointerType === 'mouse') { mover(e); caja.setPointerCapture(e.pointerId); }
+  });
+  caja.addEventListener('pointermove', e => { if (abajo) mover(e); });
+  caja.addEventListener('pointerup', e => { if (abajo) mover(e); abajo = false; });
+  caja.addEventListener('pointercancel', () => { abajo = false; });
+  barra.addEventListener('input', () => { frenar(); pon(+barra.value); });
+  pon(50);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const pasos = [[0, 50], [500, 50], [1500, 94], [2000, 94], [3900, 6], [4600, 6], [5600, 50]];   // [milisegundos, posición]
+  const correr = inicio => {
+    const cuadro = ahora => {
+      if (tocado) return;
+      const m = ahora - inicio;
+      let i = 1;
+      while (i < pasos.length - 1 && m > pasos[i][0]) i++;
+      const [ta, va] = pasos[i - 1], [tb, vb] = pasos[i];
+      const k = Math.max(0, Math.min(1, (m - ta) / (tb - ta)));
+      pon(va + (vb - va) * k * k * (3 - 2 * k));
+      if (m < pasos[pasos.length - 1][0]) anim = requestAnimationFrame(cuadro);
+    };
+    anim = requestAnimationFrame(cuadro);
+  };
+  const mira = new IntersectionObserver(v => {
+    if (!v[0].isIntersecting) return;
+    mira.disconnect();
+    if (!tocado) correr(performance.now());
+  }, { threshold: 0.6 });
+  mira.observe(caja);
+})();
