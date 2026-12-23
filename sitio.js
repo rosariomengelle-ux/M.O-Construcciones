@@ -168,41 +168,61 @@ function fechaCorta(f) {                     // "2025-03" → "Mar 25"
 }
 
 // La misma vista en obra y terminada: se desliza
-function antesDespues(o) {
+function antesDespues(o, par) {
   const caja = el('div', 'ad');
-  const antes = fotoCasa(o.antes, `${o.nombre_publico} en obra`);
+  const antes = fotoCasa(par.antes, `${o.nombre_publico}: ${par.texto_antes || 'en obra'}`);
   antes.className = 'ad-antes';
   proporcion(antes, caja);
   const barra = el('input');
   barra.type = 'range'; barra.min = 0; barra.max = 100; barra.value = 50;
-  barra.setAttribute('aria-label', 'Deslizar para comparar la obra y la casa terminada');
+  barra.setAttribute('aria-label', `Deslizar para comparar: ${par.texto_antes || 'En obra'} y ${par.texto_despues || 'Terminada'}`);
   barra.oninput = () => caja.style.setProperty('--x', barra.value + '%');
   const mano = el('span', 'ad-mano');
   mano.setAttribute('aria-hidden', 'true');
-  caja.append(fotoCasa(o.despues, `${o.nombre_publico} terminada`), antes, el('span', 'ad-linea'), mano,
-    el('span', 'ad-texto ad-izq', o.texto_antes || 'En obra'), el('span', 'ad-texto ad-der', 'Terminada'), barra);
+  caja.append(fotoCasa(par.despues, `${o.nombre_publico}: ${par.texto_despues || 'terminada'}`), antes, el('span', 'ad-linea'), mano,
+    el('span', 'ad-texto ad-izq', par.texto_antes || 'En obra'), el('span', 'ad-texto ad-der', par.texto_despues || 'Terminada'), barra);
   return caja;
 }
 
-// Línea del tiempo de costado: se pasan las fotos o se toca una fecha
+// Video corto de una etapa: sin sonido, corre solo mientras se lo ve y se frena al pasar a otra fecha
+const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
+const videosEnVista = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
+  if (isIntersecting && !sinMovimiento.matches) v.play().catch(() => { v.controls = true; });
+  else v.pause();
+}), { threshold: 0.6 });
+function videoEtapa(p, texto) {
+  const v = el('video');
+  v.muted = v.loop = v.playsInline = true;
+  v.preload = 'none'; v.poster = p.foto; v.src = p.video;
+  v.width = 960; v.height = 540;
+  v.controls = sinMovimiento.matches;
+  v.setAttribute('aria-label', 'Video: ' + texto);
+  videosEnVista.observe(v);
+  return v;
+}
+
+// Línea del tiempo de costado: se pasan las fotos y videos o se toca una fecha
 function lineaDeTiempo(o) {
   const caja = el('div', 'linea');
   const cinta = el('div', 'linea-fotos');
   cinta.tabIndex = 0;
   cinta.setAttribute('role', 'group');
-  cinta.setAttribute('aria-label', 'Fotos de la obra, por etapa');
-  const eje = el('div', o.proceso.length > 6 ? 'linea-eje muchas' : 'linea-eje');
+  cinta.setAttribute('aria-label', 'Fotos y videos de la obra, por etapa');
+  const n = o.proceso.length;
+  const eje = el('div', 'linea-eje' + (n > 6 ? ' muchas' : '') + (n > 8 ? ' largo' : ''));
+  const riel = el('div', 'linea-riel');       // con muchas fechas, el eje también se corre de costado
   eje.style.setProperty('--n', o.proceso.length);
   const pie = el('div', 'linea-pie');
   pie.setAttribute('aria-live', 'polite');
   const etapa = el('p', 'linea-etapa'), fecha = el('p', 'linea-fecha');
   pie.append(etapa, fecha);
-  const fotos = o.proceso.map(p => fotoCasa(p.foto, [p.etapa, fechaLarga(p.fecha)].filter(Boolean).join(', '), '(max-width: 768px) 85vw, 900px'));
+  const nombres = o.proceso.map(p => [p.etapa, fechaLarga(p.fecha)].filter(Boolean).join(', '));
+  const fotos = o.proceso.map((p, i) => p.video ? videoEtapa(p, nombres[i]) : fotoCasa(p.foto, nombres[i], '(max-width: 768px) 85vw, 900px'));
   const medio = f => f.offsetLeft + f.offsetWidth / 2 - cinta.clientWidth / 2;
   const puntos = o.proceso.map((p, i) => {
     const b = el('button', '', fechaCorta(p.fecha));
     b.type = 'button';
-    b.setAttribute('aria-label', fotos[i].alt);
+    b.setAttribute('aria-label', nombres[i]);
     b.onclick = () => cinta.scrollTo({ left: medio(fotos[i]), behavior: 'smooth' });
     return b;
   });
@@ -218,6 +238,7 @@ function lineaDeTiempo(o) {
       if (i === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
     eje.style.setProperty('--k', k);
+    riel.scrollTo({ left: puntos[k].offsetLeft + puntos[k].offsetWidth / 2 - riel.clientWidth / 2, behavior: 'smooth' });
     etapa.textContent = o.proceso[k].etapa;
     fecha.textContent = fechaLarga(o.proceso[k].fecha);
   };
@@ -228,7 +249,8 @@ function lineaDeTiempo(o) {
   };
   cinta.append(...fotos);
   eje.append(...puntos);
-  caja.append(cinta, eje, pie);
+  riel.append(eje);
+  caja.append(cinta, riel, pie);
   requestAnimationFrame(marcar);
   return caja;
 }
@@ -263,8 +285,9 @@ function abrirObra(o) {
   cuerpo.appendChild(titulo);
 
   let finales = o.fotos;
-  if (o.antes && o.despues) {
-    cuerpo.appendChild(antesDespues(o));
+  const pares = o.comparaciones || (o.antes && o.despues ? [o] : []);
+  if (pares.length) {
+    pares.forEach(p => cuerpo.appendChild(antesDespues(o, p)));
   } else if (o.solo_obra) {                  // sin foto terminada: se entra directo a la línea del tiempo
     finales = o.fotos.slice(1);
   } else {
@@ -274,11 +297,20 @@ function abrirObra(o) {
     finales = o.fotos.slice(1);
   }
   if (conProceso) cuerpo.appendChild(parte('La obra', lineaDeTiempo(o)));
+  (o.videos || []).forEach(({ titulo, video }) => {
+    const v = el('video', 'casa-recorrido');
+    v.controls = v.playsInline = true;
+    v.preload = 'none'; v.poster = video.replace(/\.mp4$/i, '.jpg'); v.src = video;
+    v.width = 1280; v.height = 720;
+    v.setAttribute('aria-label', `${titulo}, ${o.nombre_publico}`);
+    cuerpo.appendChild(parte(titulo, v));
+  });
   if (conInterior) {
     cuerpo.appendChild(parte('La casa por dentro', galeria(o, o.interior, 'interior')));
     finales = finales.filter(f => f !== o.fotos[0]);   // la portada ya es una foto de adentro
   }
   if (finales.length) cuerpo.appendChild(parte(o.solo_obra ? 'Más fotos' : 'La casa terminada', galeria(o, finales, 'foto')));
+  if (o.fotos_obra && o.fotos_obra.length) cuerpo.appendChild(parte('Fotos de la obra', galeria(o, o.fotos_obra, 'foto de obra')));
   if (o.video) {
     const v = el('video', 'casa-video');
     v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.src = o.video;
