@@ -288,6 +288,7 @@ function abrirObra(o) {
   const pares = o.comparaciones || (o.antes && o.despues ? [o] : []);
   if (pares.length) {
     pares.forEach(p => cuerpo.appendChild(antesDespues(o, p)));
+    if (o.solo_obra) finales = o.fotos.slice(1);   // la portada ya se vio en la tarjeta
   } else if (o.solo_obra) {                  // sin foto terminada: se entra directo a la línea del tiempo
     finales = o.fotos.slice(1);
   } else {

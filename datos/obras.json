@@ -1,11 +1,26 @@
 [
   {
+    "slug": "casa-tt",
+    "codigo": "TT",
+    "nombre_publico": "Casa TT",
+    "anio": 2025,
+    "tipo": "Casa nueva",
+    "ubicacion": "Pilar",
+    "destacada": true,
+    "proyecto": "Estudio CARDINAL",
+    "estudio_instagram": "",
+    "permiso_estudio": "",
+    "fotos": [],
+    "video": "",
+    "publicar": true
+  },
+  {
     "slug": "casa-ad",
     "codigo": "AD",
     "nombre_publico": "Casa AD",
     "tipo": "Casa nueva",
     "ubicacion": "Pilar",
-    "destacada": true,
+    "destacada": false,
     "proyecto": "",
     "estudio_instagram": "",
     "permiso_estudio": "",
@@ -73,6 +88,21 @@
     ]
   },
   {
+    "slug": "casa-el-cebu",
+    "codigo": "CB",
+    "nombre_publico": "Casa El Cebú",
+    "anio": 2026,
+    "tipo": "Casa nueva",
+    "ubicacion": "Pilar",
+    "destacada": false,
+    "proyecto": "",
+    "estudio_instagram": "",
+    "permiso_estudio": "",
+    "fotos": [],
+    "video": "",
+    "publicar": true
+  },
+  {
     "slug": "casa-na",
     "codigo": "NA",
     "nombre_publico": "Casa NA",
@@ -128,36 +158,6 @@
       "fotos/casa-ml/mas-01.jpg",
       "fotos/casa-ml/01.jpg"
     ],
-    "video": "",
-    "publicar": true
-  },
-  {
-    "slug": "casa-tt",
-    "codigo": "TT",
-    "nombre_publico": "Casa TT",
-    "anio": 2025,
-    "tipo": "Casa nueva",
-    "ubicacion": "Pilar",
-    "destacada": false,
-    "proyecto": "Estudio CARDINAL",
-    "estudio_instagram": "",
-    "permiso_estudio": "",
-    "fotos": [],
-    "video": "",
-    "publicar": true
-  },
-  {
-    "slug": "casa-el-cebu",
-    "codigo": "CB",
-    "nombre_publico": "Casa El Cebú",
-    "anio": 2026,
-    "tipo": "Casa nueva",
-    "ubicacion": "Pilar",
-    "destacada": false,
-    "proyecto": "",
-    "estudio_instagram": "",
-    "permiso_estudio": "",
-    "fotos": [],
     "video": "",
     "publicar": true
   },
