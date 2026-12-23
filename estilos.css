@@ -651,11 +651,11 @@ body {
 .back-top:hover { background: var(--tierra-oscuro); }
 .back-top i { font-size: 18px; color: #F0F0EE; }
 
-/* ── NOSOTROS ── la casa en obra y terminada, y el texto centrado (medidas elegidas por Rosario) */
-.nos-section { background: var(--fondo); color: #3b3b39; scroll-margin-top: 80px; }
+/* ── NOSOTROS ── en gris revoque y con el texto primero, para que no parezca una obra más; la casa en obra y terminada cierra */
+.nos-section { background: linear-gradient(rgba(226,226,224,0.82), rgba(226,226,224,0.82)), url("img/textura.jpg") repeat; background-size: auto, 600px auto; color: #3b3b39; scroll-margin-top: 80px; }
 .nos-section .ad { --r: 1.908; }
-.nos-titulo { padding: 16px 24px 0; font: 400 11px/1.5 Jost, sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #6C6C6A; }
-.nos-texto { max-width: 640px; margin: 0 auto; padding: 20px 26px 72px; text-align: center; font-size: 16px; line-height: 1.5; }
+.nos-titulo { padding: 56px 24px 0; font: 400 11px/1.5 Jost, sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #6C6C6A; }
+.nos-texto { max-width: 640px; margin: 0 auto; padding: 28px 26px 64px; text-align: center; font-size: 16px; line-height: 1.5; }
 .nos-texto p { text-wrap: balance; }
 .nos-anios { margin-bottom: 12px; }
 .nos-anios span { font-size: 2.4em; font-weight: 300; line-height: 1; margin-right: 5px; }
@@ -750,8 +750,8 @@ body {
 
   .nos-section .ad-mano { transform: scale(0.82); }
   .nos-section { scroll-margin-top: 56px; }
-  .nos-titulo { padding: 14px 16px 0; font-size: 9px; }
-  .nos-texto { padding: 30px 26px 64px; font-size: 15px; }
+  .nos-titulo { padding: 44px 16px 0; font-size: 9px; }
+  .nos-texto { padding: 30px 26px 44px; font-size: 15px; }
   .nos-anios { margin-bottom: 25px; }
   .nos-anios span { font-size: 2.13em; }
   .nos-texto .nos-frase { margin: 30px 0 32px; font-size: 25px; }
