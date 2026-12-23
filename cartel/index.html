@@ -85,7 +85,7 @@
   // e Instagram queda como segunda (misma regla que la sección Obras de la web).
   fetch('/datos/obras.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (lista) {
     var hay = lista.some(function (o) {
-      return o.publicar && !(o.proyecto && !o.permiso_estudio) && Array.isArray(o.fotos) && o.fotos.length >= 3;
+      return o.publicar && !('permiso_dueno' in o && !o.permiso_dueno) && !(o.proyecto && !o.permiso_estudio) && Array.isArray(o.fotos) && o.fotos.length > 0 && o.fotos.length + (o.interior || []).length >= 3;
     });
     if (hay) {
       document.getElementById('op-obras').hidden = false;

@@ -1,12 +1,118 @@
 [
   {
+    "slug": "casa-ad",
+    "codigo": "AD",
+    "nombre_publico": "Casa AD",
+    "tipo": "Casa nueva",
+    "ubicacion": "Pilar",
+    "destacada": true,
+    "proyecto": "",
+    "estudio_instagram": "",
+    "permiso_estudio": "",
+    "permiso_dueno": "23-12-2026",
+    "fotos": [
+      "fotos/casa-ad/01.jpg",
+      "fotos/casa-ad/02.jpg",
+      "fotos/casa-ad/03.jpg"
+    ],
+    "antes": "fotos/casa-ad/antes.jpg",
+    "despues": "fotos/casa-ad/despues.jpg",
+    "texto_antes": "En obra, marzo de 2025",
+    "proceso": [
+      {
+        "foto": "fotos/casa-ad/obra-1.jpg",
+        "etapa": "Pilotines",
+        "fecha": "2024-12"
+      },
+      {
+        "foto": "fotos/casa-ad/obra-2.jpg",
+        "etapa": "Fundaciones",
+        "fecha": "2025-01"
+      },
+      {
+        "foto": "fotos/casa-ad/obra-3.jpg",
+        "etapa": "Muros",
+        "fecha": "2025-03"
+      },
+      {
+        "foto": "fotos/casa-ad/obra-4.jpg",
+        "etapa": "Revoque",
+        "fecha": "2025-03"
+      },
+      {
+        "foto": "fotos/casa-ad/obra-5.jpg",
+        "etapa": "Casa terminada",
+        "fecha": ""
+      }
+    ],
+    "video": "",
+    "publicar": true
+  },
+  {
+    "slug": "casa-na",
+    "codigo": "NA",
+    "nombre_publico": "Casa NA",
+    "tipo": "Casa nueva",
+    "ubicacion": "Pilar",
+    "destacada": false,
+    "proyecto": "",
+    "estudio_instagram": "",
+    "permiso_estudio": "",
+    "permiso_dueno": "23-12-2026",
+    "fotos": [
+      "fotos/casa-na/01.jpg",
+      "fotos/casa-na/02.jpg",
+      "fotos/casa-na/03.jpg"
+    ],
+    "video": "",
+    "publicar": true
+  },
+  {
+    "slug": "casa-jm",
+    "codigo": "JM",
+    "nombre_publico": "Casa JM",
+    "tipo": "Casa nueva",
+    "ubicacion": "Pilar",
+    "destacada": false,
+    "proyecto": "",
+    "estudio_instagram": "",
+    "permiso_estudio": "",
+    "permiso_dueno": "23-12-2026",
+    "fotos": [
+      "fotos/casa-jm/01.jpg",
+      "fotos/casa-jm/02.jpg",
+      "fotos/casa-jm/03.jpg"
+    ],
+    "video": "",
+    "publicar": true
+  },
+  {
+    "slug": "casa-ml",
+    "codigo": "ML",
+    "nombre_publico": "Casa ML",
+    "tipo": "Casa nueva",
+    "ubicacion": "Pilar",
+    "destacada": false,
+    "proyecto": "",
+    "estudio_instagram": "",
+    "permiso_estudio": "",
+    "permiso_dueno": "23-12-2026",
+    "fotos": [
+      "fotos/casa-ml/01.jpg",
+      "fotos/casa-ml/02.jpg",
+      "fotos/casa-ml/03.jpg"
+    ],
+    "video": "",
+    "publicar": true
+  },
+  {
     "slug": "casa-tt",
     "codigo": "TT",
     "nombre_publico": "Casa TT",
     "anio": 2025,
     "tipo": "Casa nueva",
     "ubicacion": "Pilar",
-    "destacada": true,
+    "destacada": false,
     "proyecto": "",
     "estudio_instagram": "",
     "permiso_estudio": "",
@@ -48,21 +154,6 @@
     "slug": "casa-bc",
     "codigo": "BC",
     "nombre_publico": "Casa BC",
-    "anio": 2026,
-    "tipo": "Casa nueva",
-    "ubicacion": "Pilar",
-    "destacada": false,
-    "proyecto": "",
-    "estudio_instagram": "",
-    "permiso_estudio": "",
-    "fotos": [],
-    "video": "",
-    "publicar": true
-  },
-  {
-    "slug": "casa-jp",
-    "codigo": "JP",
-    "nombre_publico": "Casa JP",
     "anio": 2026,
     "tipo": "Casa nueva",
     "ubicacion": "Pilar",

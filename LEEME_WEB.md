@@ -13,7 +13,7 @@ Se va completando a medida que se suman mejoras.
 |---|---|
 | `index.html` | Los textos y el orden de las secciones de la página. |
 | `estilos.css` | Colores, tipografías, tamaños y espaciados (el diseño). |
-| `sitio.js` | Lo que se mueve: las obras y testimonios (los lee de `datos/`), la ventana de cada obra, el menú del celular, el formulario que abre WhatsApp. |
+| `sitio.js` | Lo que se mueve: las obras y testimonios (los lee de `datos/`), la página de cada casa con su línea del tiempo, el menú del celular, el formulario que abre WhatsApp. |
 | `datos/obras.json` | Las obras: nombre, año, tipo, fotos… (punto 4). |
 | `datos/testimonios.json` | Los testimonios (punto 5). |
 | `fotos/<obra>/` | Las fotos de cada obra, preparadas con `herramientas/preparar_fotos.py`. |
@@ -100,10 +100,15 @@ Si ninguna tiene, la sección "Nuestras obras" y su link del menú no se muestra
    | `proyecto` | Vacío (`""`) si el proyecto es nuestro. Si es de otro estudio, su nombre: la web muestra "Proyecto: …". |
    | `estudio_instagram` | El usuario de Instagram del estudio (`"@estudio"`), para el link. Opcional. |
    | `permiso_estudio` | Fecha en que el estudio dio permiso (`"DD-MM-AAAA"`). **Si hay `proyecto` y esto está vacío, la obra no se muestra.** |
+   | `permiso_dueno` | Fecha en que el dueño dijo que sí (`"DD-MM-AAAA"`). **Si está vacío, la casa no se muestra en la web**; solo se ve en la computadora de prueba. |
+   | `antes` / `despues` | Opcional: dos fotos desde el mismo lugar, en obra y terminada. Arman la foto que se desliza. `texto_antes` es el cartelito ("En obra, marzo de 2025"). |
+   | `proceso` | Opcional: las etapas de la línea del tiempo, en orden: `{ "foto": "…", "etapa": "Muros", "fecha": "2025-03" }`. La última puede ir sin fecha: dice "Final". |
+   | `interior` | Opcional: las fotos de "La casa por dentro". |
    | `video` | Ruta a un video de la obra (`"video/obras/casa-tt.mp4"`), o `""`. |
    | `publicar` | `true` para mostrarla, `false` para ocultarla sin borrarla. |
 
    Cuidado con las comas y las comillas: cada campo termina en coma, salvo el último de la obra.
+   Cada casa se abre en su propia dirección (`…/#casa-ad`), que se puede mandar por WhatsApp. Lo que no tiene fotos no aparece.
 4. Subí el cambio en una rama, mirá la vista previa y hacé el merge (punto 2).
 
 **Agregar una obra nueva a la lista:** copiá un bloque `{ … }` entero de otra obra, pegalo después de la última
