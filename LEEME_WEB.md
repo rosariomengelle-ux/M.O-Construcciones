@@ -72,7 +72,9 @@ Qué mostrar (guía de estilo §2.4): obra terminada y limpia, sin personas.
 
 ## 4. Cómo agregar una obra
 
-Las obras están en `datos/obras.json`. **Una obra aparece en la página solo si tiene 3 fotos o más.**
+Las obras están en `datos/obras.json`. **Una obra aparece en la página solo si tiene 2 fotos o más.**
+En la portada se ven las que tienen `"portada": 1`, `2`, `3`… (en ese orden); el resto aparece con el botón
+"Ver todas las obras". TT y AD no van en la portada: TT ya está en el video y AD en Quiénes somos.
 Si ninguna tiene, la sección "Nuestras obras" y su link del menú no se muestran (nunca quedan cuadros vacíos).
 
 1. **Exportá las fotos** desde Lightroom con el ajuste **"MO Web"** (2400 px, sRGB, JPG al 80 %, sin logo) a una carpeta cualquiera.

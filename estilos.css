@@ -181,7 +181,7 @@ body {
 .nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 2.5rem; height: 80px;
+  padding: 0 2.5rem; height: 64px;
   background: rgba(14,14,12,0.28);
   backdrop-filter: blur(6px);
   border-bottom: 0.5px solid rgba(255,255,255,0.08);
@@ -223,9 +223,9 @@ body {
 }
 .nav.scrolled .nav-brand { color: rgba(74,74,72,0.7); }  /* grafito al 70 % */
 /* Encabezado: símbolo chico con CONSTRUCCIONES, legible también en el teléfono. */
-/* CONSTRUCCIONES mide el 23 % del alto del logo: 11 px en computadora, 8 px en celular. */
-.nav-logo-completo { height: 48px; }
-.footer-logo { height: 112px; color: rgba(74,74,72,0.8); }
+/* Más chico y con franja más fina, pedido de Rosario (23-12-2026). CONSTRUCCIONES mide el 23 % del alto del logo. */
+.nav-logo-completo { height: 38px; }
+.footer-logo { height: 84px; color: rgba(74,74,72,0.8); }
 .nav-links { display: flex; gap: 2rem; }
 .nav-links a {
   font-size: 12px; letter-spacing: 1px;
@@ -418,6 +418,9 @@ body {
 }
 .obra-card:hover .obra-ver { text-decoration: underline; text-underline-offset: 4px; }
 
+a.ver-todas { display: flex; width: fit-content; margin: 2rem auto 0; font-size: 15px; justify-content: center; min-height: 48px; }
+a.ver-todas[hidden] { display: none; }
+#obras { scroll-margin-top: 48px; }
 .ver-todo {
   display: inline-flex; align-items: center; gap: 7px;
   margin-top: 2rem; font-size: 13px; letter-spacing: 0.5px;
@@ -544,7 +547,7 @@ body {
 }
 .casa[hidden] { display: none; }
 .casa-barra {
-  position: sticky; top: 0; z-index: 5; height: 72px; padding: 0 2.5rem;
+  position: sticky; top: 0; z-index: 5; height: 60px; padding: 0 2.5rem;
   display: flex; align-items: center; justify-content: space-between;
   background: linear-gradient(rgba(234,234,232,0.9), rgba(234,234,232,0.9)), url("img/textura.jpg");
   background-size: auto, 600px auto; border-bottom: 0.5px solid var(--borde);
@@ -553,7 +556,7 @@ body {
 .casa a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .casa a:focus-visible, .linea button:focus-visible, .linea-fotos:focus-visible { outline: 2px solid var(--tierra-acento); outline-offset: 3px; }
 .casa-volver, .casa-pie a { display: inline-flex; align-items: center; gap: 7px; font-size: 16px; min-height: 44px; }
-.casa .casa-logo { background: rgba(74,74,72,0.75); height: 40px; }
+.casa .casa-logo { background: rgba(74,74,72,0.75); height: 34px; }
 .casa-nombre, .casa-parte h3, .casa-hablemos p, .linea-etapa {
   font-family: 'Cormorant Garamond', serif; font-weight: 400; line-height: 1.1; color: var(--tierra-oscuro);
 }
@@ -652,7 +655,7 @@ body {
 .back-top i { font-size: 18px; color: #F0F0EE; }
 
 /* ── NOSOTROS ── en gris revoque y con el texto primero, para que no parezca una obra más; la casa en obra y terminada cierra */
-.nos-section { background: linear-gradient(rgba(226,226,224,0.82), rgba(226,226,224,0.82)), url("img/textura.jpg") repeat; background-size: auto, 600px auto; color: #3b3b39; scroll-margin-top: 80px; }
+.nos-section { background: linear-gradient(rgba(226,226,224,0.82), rgba(226,226,224,0.82)), url("img/textura.jpg") repeat; background-size: auto, 600px auto; color: #3b3b39; scroll-margin-top: 64px; }
 .nos-section .ad { --r: 1.908; }
 .nos-titulo { padding: 56px 24px 0; font: 400 11px/1.5 Jost, sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #6C6C6A; }
 .nos-texto { max-width: 640px; margin: 0 auto; padding: 28px 26px 64px; text-align: center; font-size: 16px; line-height: 1.5; }
@@ -731,10 +734,10 @@ body {
 /* ── RESPONSIVE ── */
 @media (max-width: 768px) {
   .nav-links { display: none; }
-  .nav-logo-completo { height: 36px; }
-  .footer-logo { height: 96px; }
+  .nav-logo-completo { height: 30px; }
+  .footer-logo { height: 76px; }
   .hamburger { display: flex; }
-  .nav { padding: 0 1.25rem; height: 56px; }
+  .nav { padding: 0 1.25rem; height: 48px; }
 
   .hero-title { font-size: 32px; white-space: normal; }
   .hero-eyebrow { letter-spacing: 1.6px; }   /* que entre en una línea en el teléfono */
@@ -749,7 +752,7 @@ body {
   .obra-nombre, .obra-card:first-child .obra-nombre { font-size: 30px; }
 
   .nos-section .ad-mano { transform: scale(0.82); }
-  .nos-section { scroll-margin-top: 56px; }
+  .nos-section { scroll-margin-top: 48px; }
   .nos-titulo { padding: 44px 16px 0; font-size: 9px; }
   .nos-texto { padding: 30px 26px 44px; font-size: 15px; }
   .nos-anios { margin-bottom: 25px; }
@@ -764,8 +767,8 @@ body {
   .footer > div { justify-content: center; }
 
   .back-top { bottom: 1.5rem; right: 1.25rem; }
-  .casa-barra { height: 56px; padding: 0 1.25rem; }
-  .casa .casa-logo { height: 28px; }
+  .casa-barra { height: 48px; padding: 0 1.25rem; }
+  .casa .casa-logo { height: 26px; }
   .casa-nombre { font-size: 46px; padding: 1.25rem 1.25rem 1.1rem; }
   .casa-nombre + .en-proceso { margin: -0.4rem 0 1.25rem 1.25rem; }
   .ad-texto { font-size: 13.5px; bottom: 12px; padding: 6px 10px; }
@@ -793,7 +796,7 @@ body {
   .nav-cta { display: none; }   /* en el teléfono, Contactanos está en el menú: así el logo se lee bien */
 }
 @media (max-width: 340px) {
-  .nav-logo-completo { height: 32px; }
+  .nav-logo-completo { height: 28px; }
 }
 
 /* Que no quede una palabra sola en el último renglón */

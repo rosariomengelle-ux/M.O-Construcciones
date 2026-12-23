@@ -108,6 +108,7 @@
   </div>
 
   <div class="obras-grid" id="obrasGrid"><!-- Se completa desde datos/obras.json --></div>
+  <a class="boton ver-todas" id="verTodas" href="#todas-las-obras" hidden>Ver todas las obras</a>
 </section>
 
 <!-- NOSOTROS -->
@@ -261,7 +262,7 @@
 <!-- ══ LA CASA ABIERTA ══ (la completa sitio.js con datos/obras.json) -->
 <div class="casa" id="casa" role="dialog" aria-modal="true" aria-labelledby="casaNombre" hidden>
   <div class="casa-barra">
-    <a class="casa-volver" id="casaVolver" href="#obras"><i class="ti ti-arrow-left" aria-hidden="true"></i> Todas las obras</a>
+    <a class="casa-volver" id="casaVolver" data-volver href="#obras"><i class="ti ti-arrow-left" aria-hidden="true"></i> Todas las obras</a>
     <span class="logo-mo logo-chico-texto nav-logo-completo casa-logo" aria-hidden="true"></span>
   </div>
   <div id="casaCuerpo"></div>
@@ -270,7 +271,7 @@
     <a id="casaWhatsapp" href="https://wa.me/5491125756087" target="_blank" rel="noopener">Hablemos por WhatsApp</a>
   </div>
   <div class="casa-pie">
-    <a href="#obras"><i class="ti ti-arrow-left" aria-hidden="true"></i> Todas las obras</a>
+    <a data-volver href="#obras"><i class="ti ti-arrow-left" aria-hidden="true"></i> Todas las obras</a>
     <a id="casaSiguiente" href="#obras"><span></span><i class="ti ti-arrow-right" aria-hidden="true"></i></a>
   </div>
 </div>
