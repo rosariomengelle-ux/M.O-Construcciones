@@ -20,11 +20,12 @@
 // Los datos están en datos/obras.json y datos/testimonios.json (cómo cargarlos: LEEME_WEB.md).
 // Reglas firmes (Paso 8): la ubicación es siempre "Pilar"; una obra de otro estudio solo se
 // muestra con su permiso; un testimonio solo se muestra si es real y tiene permiso.
-const MIN_FOTOS = 3;
+const MIN_FOTOS = 2;
 // En la computadora de prueba (localhost) se ven también las obras que todavía esperan un permiso.
 const PRUEBA = ['localhost', '127.0.0.1'].includes(location.hostname);
 const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 let obras = {};
+let todas = false;                         // en la portada van unas pocas; con el botón, todas
 
 function versionChica(foto) {           // fotos/casa/01.jpg → fotos/casa/01-1200.jpg
   return foto.replace(/\.jpg$/i, '-1200.jpg');
@@ -95,12 +96,24 @@ async function cargarObras() {
   const validas = lista.filter(obraValida)
     .sort((a, b) => (b.destacada === true) - (a.destacada === true));  // la destacada va primero (tarjeta grande)
   obras = Object.fromEntries(validas.map(o => [o.slug, o]));
+  mostrarSeccion('obras', validas.length > 0);
+  pintarObras();
+  segunDireccion();                          // si el link ya trae una casa (…/#casa-ad), se abre
+}
+
+// En la portada se ven las que tienen "portada": 1, 2, 3… en datos/obras.json; el resto, con "Ver todas las obras"
+function pintarObras() {
+  const lista = Object.values(obras);
+  const elegidas = lista.filter(o => o.portada).sort((a, b) => a.portada - b.portada);
+  const ver = todas || !elegidas.length ? lista : elegidas;
   const grid = document.getElementById('obrasGrid');
   grid.innerHTML = '';
-  validas.forEach(o => grid.appendChild(tarjetaObra(o)));
-  mostrarSeccion('obras', validas.length > 0);
+  ver.forEach(o => grid.appendChild(tarjetaObra(o)));
   grid.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  segunDireccion();                          // si el link ya trae una casa (…/#casa-ad), se abre
+  const boton = document.getElementById('verTodas');
+  boton.hidden = !elegidas.length || elegidas.length === lista.length;
+  boton.href = todas ? '#obras' : '#todas-las-obras';
+  boton.textContent = todas ? 'Ver menos' : 'Ver todas las obras';
 }
 
 async function cargarTestimonios() {
@@ -330,6 +343,9 @@ function abrirObra(o) {
     cuerpo.appendChild(c);
   }
 
+  const enGrilla = document.querySelector(`.obra-card[href="#${o.slug}"]`);
+  document.querySelectorAll('[data-volver]').forEach(a => { a.href = todas || !enGrilla ? '#todas-las-obras' : '#obras'; });
+
   document.getElementById('casaWhatsapp').href = 'https://wa.me/5491125756087?text=' +
     encodeURIComponent(`Hola, vi la ${o.nombre_publico} en la página y quería hacer una consulta.`);
   const lista = Object.values(obras), sig = lista[(lista.indexOf(o) + 1) % lista.length];
@@ -356,10 +372,18 @@ function cerrarObra() {
 
 function segunDireccion() {
   const slug = decodeURIComponent(location.hash.slice(1));
-  if (Object.hasOwn(obras, slug)) { volverA = slug; abrirObra(obras[slug]); } else cerrarObra();
+  if (Object.hasOwn(obras, slug)) { volverA = slug; abrirObra(obras[slug]); return; }
+  const pedidas = slug === 'todas-las-obras';
+  if ((pedidas || slug === 'obras') && pedidas !== todas) {
+    todas = pedidas;
+    pintarObras();
+  }
+  const desdeCasa = !casa.hidden;
+  cerrarObra();
+  if (pedidas && !desdeCasa) document.getElementById('obras').scrollIntoView({ behavior: 'instant' });
 }
 window.addEventListener('hashchange', segunDireccion);
-function volverAObras() { location.hash = 'obras'; }
+function volverAObras() { location.hash = document.getElementById('casaVolver').hash; }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !casa.hidden) volverAObras(); });
 
 // Botón "Hablemos" de arquitectos: deja elegido "Arquitecto / Estudio" en el formulario

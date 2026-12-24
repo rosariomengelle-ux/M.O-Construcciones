@@ -9,10 +9,257 @@
     "destacada": true,
     "proyecto": "Estudio CARDINAL",
     "estudio_instagram": "",
-    "permiso_estudio": "",
-    "fotos": [],
+    "permiso_estudio": "23-12-2026",
+    "fotos": [
+      "fotos/casa-tt/tapa.jpg"
+    ],
     "video": "",
-    "publicar": true
+    "publicar": true,
+    "permiso_dueno": "23-12-2026",
+    "solo_obra": true,
+    "proceso": [
+      {
+        "foto": "fotos/casa-tt/linea-1.jpg",
+        "etapa": "Losas",
+        "fecha": "2024-05"
+      },
+      {
+        "foto": "fotos/casa-tt/linea-2.jpg",
+        "video": "fotos/casa-tt/linea-2.mp4",
+        "etapa": "Revoque",
+        "fecha": "2024-05"
+      },
+      {
+        "foto": "fotos/casa-tt/linea-3.jpg",
+        "video": "fotos/casa-tt/linea-3.mp4",
+        "etapa": "Galería",
+        "fecha": "2024-09"
+      },
+      {
+        "foto": "fotos/casa-tt/linea-4.jpg",
+        "video": "fotos/casa-tt/linea-4.mp4",
+        "etapa": "Exterior",
+        "fecha": "2024-09"
+      }
+    ],
+    "videos": [
+      {
+        "titulo": "La casa en video",
+        "video": "fotos/casa-tt/video-casa-tt.mp4"
+      },
+      {
+        "titulo": "La obra en video",
+        "video": "fotos/casa-tt/recorrido.mp4"
+      }
+    ],
+    "fotos_obra": [
+      "fotos/casa-tt/obra-foto-01.jpg",
+      "fotos/casa-tt/obra-foto-02.jpg",
+      "fotos/casa-tt/obra-foto-03.jpg",
+      "fotos/casa-tt/obra-foto-04.jpg",
+      "fotos/casa-tt/obra-foto-05.jpg",
+      "fotos/casa-tt/obra-foto-06.jpg",
+      "fotos/casa-tt/obra-foto-07.jpg"
+    ]
+  },
+  {
+    "slug": "casa-pj",
+    "codigo": "PJ",
+    "nombre_publico": "Casa PJ",
+    "tipo": "Casa nueva",
+    "ubicacion": "Pilar",
+    "destacada": false,
+    "proyecto": "Estudio Z",
+    "estudio_instagram": "",
+    "permiso_estudio": "23-12-2026",
+    "permiso_dueno": "23-12-2026",
+    "fotos": [
+      "fotos/casa-pj/frente-despues.jpg"
+    ],
+    "interior": [
+      "fotos/casa-pj/interior-1.jpg",
+      "fotos/casa-pj/interior-2.jpg",
+      "fotos/casa-pj/interior-3.jpg",
+      "fotos/casa-pj/interior-4.jpg",
+      "fotos/casa-pj/interior-5.jpg",
+      "fotos/casa-pj/mas-01.jpg",
+      "fotos/casa-pj/mas-02.jpg",
+      "fotos/casa-pj/mas-03.jpg",
+      "fotos/casa-pj/mas-04.jpg",
+      "fotos/casa-pj/mas-05.jpg",
+      "fotos/casa-pj/mas-06.jpg",
+      "fotos/casa-pj/mas-07.jpg"
+    ],
+    "proceso": [
+      {
+        "foto": "fotos/casa-pj/linea-1.jpg",
+        "video": "fotos/casa-pj/linea-1.mp4",
+        "etapa": "Aislación del techo",
+        "fecha": "2024-03"
+      },
+      {
+        "foto": "fotos/casa-pj/linea-2.jpg",
+        "video": "fotos/casa-pj/linea-2.mp4",
+        "etapa": "Revoque grueso",
+        "fecha": "2024-04"
+      },
+      {
+        "foto": "fotos/casa-pj/linea-3.jpg",
+        "video": "fotos/casa-pj/linea-3.mp4",
+        "etapa": "Revoque fino",
+        "fecha": "2024-04"
+      },
+      {
+        "foto": "fotos/casa-pj/linea-4.jpg",
+        "video": "fotos/casa-pj/linea-4.mp4",
+        "etapa": "Aberturas",
+        "fecha": "2024-05"
+      },
+      {
+        "foto": "fotos/casa-pj/linea-5.jpg",
+        "video": "fotos/casa-pj/linea-5.mp4",
+        "etapa": "Pintura",
+        "fecha": "2024-06"
+      },
+      {
+        "foto": "fotos/casa-pj/linea-6.jpg",
+        "video": "fotos/casa-pj/linea-6.mp4",
+        "etapa": "Puerta de entrada",
+        "fecha": "2024-06"
+      },
+      {
+        "foto": "fotos/casa-pj/obra-6.jpg",
+        "etapa": "Casa terminada",
+        "fecha": ""
+      }
+    ],
+    "video": "",
+    "publicar": true,
+    "videos": [
+      {
+        "titulo": "La obra en video",
+        "video": "fotos/casa-pj/recorrido.mp4"
+      }
+    ],
+    "comparaciones": [
+      {
+        "antes": "fotos/casa-pj/fondo-antes.jpg",
+        "despues": "fotos/casa-pj/fondo-despues.jpg",
+        "texto_antes": "Fondo, abril de 2024",
+        "texto_despues": "Junio de 2024"
+      },
+      {
+        "antes": "fotos/casa-pj/frente-antes.jpg",
+        "despues": "fotos/casa-pj/frente-despues.jpg",
+        "texto_antes": "Frente, abril de 2024",
+        "texto_despues": "Junio de 2024"
+      }
+    ],
+    "portada": 1
+  },
+  {
+    "slug": "casa-bg",
+    "codigo": "BG",
+    "nombre_publico": "Casa BG",
+    "tipo": "Casa nueva",
+    "ubicacion": "Pilar",
+    "destacada": false,
+    "proyecto": "SEDE",
+    "estudio_instagram": "",
+    "permiso_estudio": "23-12-2026",
+    "fotos": [
+      "fotos/casa-bg/tapa.jpg"
+    ],
+    "video": "",
+    "publicar": true,
+    "permiso_dueno": "23-12-2026",
+    "solo_obra": true,
+    "proceso": [
+      {
+        "foto": "fotos/casa-bg/linea-1.jpg",
+        "video": "fotos/casa-bg/linea-1.mp4",
+        "etapa": "Movimiento de suelo",
+        "fecha": "2025-11"
+      },
+      {
+        "foto": "fotos/casa-bg/linea-2.jpg",
+        "video": "fotos/casa-bg/linea-2.mp4",
+        "etapa": "Pilotines",
+        "fecha": "2025-11"
+      },
+      {
+        "foto": "fotos/casa-bg/linea-3.jpg",
+        "video": "fotos/casa-bg/linea-3.mp4",
+        "etapa": "Hormigonado de fundaciones",
+        "fecha": "2025-11"
+      },
+      {
+        "foto": "fotos/casa-bg/linea-4.jpg",
+        "video": "fotos/casa-bg/linea-4.mp4",
+        "etapa": "Vigas de fundación",
+        "fecha": "2025-12"
+      },
+      {
+        "foto": "fotos/casa-bg/linea-5.jpg",
+        "video": "fotos/casa-bg/linea-5.mp4",
+        "etapa": "Muros y losas",
+        "fecha": "2026-03"
+      },
+      {
+        "foto": "fotos/casa-bg/linea-6.jpg",
+        "video": "fotos/casa-bg/linea-6.mp4",
+        "etapa": "Revoque",
+        "fecha": "2026-03"
+      },
+      {
+        "foto": "fotos/casa-bg/linea-7.jpg",
+        "video": "fotos/casa-bg/linea-7.mp4",
+        "etapa": "Estructura del techo",
+        "fecha": "2026-04"
+      },
+      {
+        "foto": "fotos/casa-bg/linea-8.jpg",
+        "video": "fotos/casa-bg/linea-8.mp4",
+        "etapa": "Techo",
+        "fecha": "2026-06"
+      },
+      {
+        "foto": "fotos/casa-bg/linea-9.jpg",
+        "etapa": "Aislación de losas",
+        "fecha": "2026-07"
+      },
+      {
+        "foto": "fotos/casa-bg/linea-10.jpg",
+        "video": "fotos/casa-bg/linea-10.mp4",
+        "etapa": "Pintura",
+        "fecha": "2026-09"
+      }
+    ],
+    "videos": [
+      {
+        "titulo": "La obra en video",
+        "video": "fotos/casa-bg/recorrido.mp4"
+      }
+    ],
+    "fotos_obra": [
+      "fotos/casa-bg/obra-foto-01.jpg",
+      "fotos/casa-bg/obra-foto-02.jpg",
+      "fotos/casa-bg/obra-foto-03.jpg",
+      "fotos/casa-bg/obra-foto-04.jpg",
+      "fotos/casa-bg/obra-foto-05.jpg",
+      "fotos/casa-bg/obra-foto-06.jpg",
+      "fotos/casa-bg/obra-foto-07.jpg",
+      "fotos/casa-bg/obra-foto-08.jpg",
+      "fotos/casa-bg/obra-foto-09.jpg"
+    ],
+    "comparaciones": [
+      {
+        "antes": "fotos/casa-bg/antes.jpg",
+        "despues": "fotos/casa-bg/despues.jpg",
+        "texto_antes": "En obra, marzo de 2026",
+        "texto_despues": "Septiembre de 2026"
+      }
+    ]
   },
   {
     "slug": "casa-ad",
@@ -88,10 +335,400 @@
     ]
   },
   {
+    "slug": "casa-lm",
+    "codigo": "LM",
+    "nombre_publico": "Casa LM",
+    "tipo": "Casa nueva",
+    "ubicacion": "Pilar",
+    "destacada": false,
+    "proyecto": "",
+    "estudio_instagram": "",
+    "permiso_estudio": "",
+    "fotos": [
+      "fotos/casa-lm/tapa.jpg"
+    ],
+    "video": "",
+    "publicar": true,
+    "permiso_dueno": "23-12-2026",
+    "solo_obra": true,
+    "proceso": [
+      {
+        "foto": "fotos/casa-lm/linea-1.jpg",
+        "etapa": "Vigas de fundación",
+        "fecha": "2023-11"
+      },
+      {
+        "foto": "fotos/casa-lm/linea-2.jpg",
+        "etapa": "Muros",
+        "fecha": "2023-12"
+      },
+      {
+        "foto": "fotos/casa-lm/linea-3.jpg",
+        "video": "fotos/casa-lm/linea-3.mp4",
+        "etapa": "Losas",
+        "fecha": "2024-04"
+      },
+      {
+        "foto": "fotos/casa-lm/linea-4.jpg",
+        "etapa": "Instalaciones",
+        "fecha": "2024-05"
+      },
+      {
+        "foto": "fotos/casa-lm/linea-5.jpg",
+        "video": "fotos/casa-lm/linea-5.mp4",
+        "etapa": "Pérgola",
+        "fecha": "2024-10"
+      },
+      {
+        "foto": "fotos/casa-lm/linea-6.jpg",
+        "video": "fotos/casa-lm/linea-6.mp4",
+        "etapa": "Muebles de cocina",
+        "fecha": "2024-12"
+      },
+      {
+        "foto": "fotos/casa-lm/linea-7.jpg",
+        "video": "fotos/casa-lm/linea-7.mp4",
+        "etapa": "Exterior",
+        "fecha": "2024-12"
+      }
+    ],
+    "videos": [
+      {
+        "titulo": "La obra en video",
+        "video": "fotos/casa-lm/recorrido.mp4"
+      }
+    ],
+    "fotos_obra": [
+      "fotos/casa-lm/obra-foto-01.jpg",
+      "fotos/casa-lm/obra-foto-02.jpg",
+      "fotos/casa-lm/obra-foto-03.jpg",
+      "fotos/casa-lm/obra-foto-04.jpg",
+      "fotos/casa-lm/obra-foto-05.jpg",
+      "fotos/casa-lm/obra-foto-06.jpg",
+      "fotos/casa-lm/obra-foto-07.jpg",
+      "fotos/casa-lm/obra-foto-08.jpg",
+      "fotos/casa-lm/obra-foto-09.jpg",
+      "fotos/casa-lm/obra-foto-10.jpg",
+      "fotos/casa-lm/obra-foto-11.jpg"
+    ],
+    "comparaciones": [
+      {
+        "antes": "fotos/casa-lm/antes.jpg",
+        "despues": "fotos/casa-lm/despues.jpg",
+        "texto_antes": "En obra, octubre de 2024",
+        "texto_despues": "Diciembre de 2024"
+      }
+    ],
+    "portada": 2
+  },
+  {
+    "slug": "casa-dm",
+    "codigo": "DM",
+    "nombre_publico": "Casa DM",
+    "tipo": "Casa nueva",
+    "ubicacion": "Pilar",
+    "destacada": false,
+    "proyecto": "",
+    "estudio_instagram": "",
+    "permiso_estudio": "",
+    "fotos": [
+      "fotos/casa-dm/tapa.jpg"
+    ],
+    "video": "",
+    "publicar": true,
+    "permiso_dueno": "23-12-2026",
+    "solo_obra": true,
+    "proceso": [
+      {
+        "foto": "fotos/casa-dm/linea-1.jpg",
+        "video": "fotos/casa-dm/linea-1.mp4",
+        "etapa": "Pilotines",
+        "fecha": "2024-05"
+      },
+      {
+        "foto": "fotos/casa-dm/linea-2.jpg",
+        "video": "fotos/casa-dm/linea-2.mp4",
+        "etapa": "Hormigonado de pilotines",
+        "fecha": "2024-05"
+      },
+      {
+        "foto": "fotos/casa-dm/linea-3.jpg",
+        "video": "fotos/casa-dm/linea-3.mp4",
+        "etapa": "Zanjas",
+        "fecha": "2024-06"
+      },
+      {
+        "foto": "fotos/casa-dm/linea-4.jpg",
+        "video": "fotos/casa-dm/linea-4.mp4",
+        "etapa": "Vigas de fundación",
+        "fecha": "2024-06"
+      },
+      {
+        "foto": "fotos/casa-dm/linea-5.jpg",
+        "video": "fotos/casa-dm/linea-5.mp4",
+        "etapa": "Muros",
+        "fecha": "2024-06"
+      },
+      {
+        "foto": "fotos/casa-dm/linea-6.jpg",
+        "video": "fotos/casa-dm/linea-6.mp4",
+        "etapa": "Hormigonado de la losa",
+        "fecha": "2024-07"
+      },
+      {
+        "foto": "fotos/casa-dm/linea-7.jpg",
+        "video": "fotos/casa-dm/linea-7.mp4",
+        "etapa": "Losas",
+        "fecha": "2024-07"
+      },
+      {
+        "foto": "fotos/casa-dm/linea-8.jpg",
+        "video": "fotos/casa-dm/linea-8.mp4",
+        "etapa": "Revoque grueso",
+        "fecha": "2024-08"
+      },
+      {
+        "foto": "fotos/casa-dm/linea-9.jpg",
+        "video": "fotos/casa-dm/linea-9.mp4",
+        "etapa": "Revoque fino",
+        "fecha": "2024-09"
+      },
+      {
+        "foto": "fotos/casa-dm/linea-10.jpg",
+        "video": "fotos/casa-dm/linea-10.mp4",
+        "etapa": "Revoque terminado",
+        "fecha": "2024-10"
+      }
+    ],
+    "videos": [
+      {
+        "titulo": "La obra en video",
+        "video": "fotos/casa-dm/recorrido.mp4"
+      }
+    ],
+    "fotos_obra": [
+      "fotos/casa-dm/obra-foto-01.jpg",
+      "fotos/casa-dm/obra-foto-02.jpg",
+      "fotos/casa-dm/obra-foto-03.jpg",
+      "fotos/casa-dm/obra-foto-04.jpg",
+      "fotos/casa-dm/obra-foto-05.jpg",
+      "fotos/casa-dm/obra-foto-06.jpg",
+      "fotos/casa-dm/obra-foto-07.jpg",
+      "fotos/casa-dm/obra-foto-08.jpg",
+      "fotos/casa-dm/obra-foto-09.jpg",
+      "fotos/casa-dm/obra-foto-10.jpg",
+      "fotos/casa-dm/obra-foto-11.jpg"
+    ],
+    "comparaciones": [
+      {
+        "antes": "fotos/casa-dm/antes.jpg",
+        "despues": "fotos/casa-dm/despues.jpg",
+        "texto_antes": "En obra, junio de 2024",
+        "texto_despues": "Septiembre de 2024"
+      }
+    ]
+  },
+  {
+    "slug": "casa-ba",
+    "codigo": "BA",
+    "nombre_publico": "Casa BA",
+    "tipo": "Casa nueva",
+    "ubicacion": "Pilar",
+    "destacada": false,
+    "proyecto": "",
+    "estudio_instagram": "",
+    "permiso_estudio": "",
+    "fotos": [
+      "fotos/casa-ba/tapa.jpg"
+    ],
+    "video": "",
+    "publicar": true,
+    "permiso_dueno": "23-12-2026",
+    "solo_obra": true,
+    "proceso": [
+      {
+        "foto": "fotos/casa-ba/linea-1.jpg",
+        "video": "fotos/casa-ba/linea-1.mp4",
+        "etapa": "Vigas de fundación",
+        "fecha": "2024-03"
+      },
+      {
+        "foto": "fotos/casa-ba/linea-2.jpg",
+        "video": "fotos/casa-ba/linea-2.mp4",
+        "etapa": "Contrapiso",
+        "fecha": "2024-03"
+      },
+      {
+        "foto": "fotos/casa-ba/linea-3.jpg",
+        "video": "fotos/casa-ba/linea-3.mp4",
+        "etapa": "Primeros muros",
+        "fecha": "2024-04"
+      },
+      {
+        "foto": "fotos/casa-ba/linea-4.jpg",
+        "video": "fotos/casa-ba/linea-4.mp4",
+        "etapa": "Muros",
+        "fecha": "2024-04"
+      },
+      {
+        "foto": "fotos/casa-ba/linea-5.jpg",
+        "video": "fotos/casa-ba/linea-5.mp4",
+        "etapa": "Encadenados",
+        "fecha": "2024-05"
+      },
+      {
+        "foto": "fotos/casa-ba/linea-6.jpg",
+        "etapa": "Revoque",
+        "fecha": "2024-05"
+      },
+      {
+        "foto": "fotos/casa-ba/linea-7.jpg",
+        "video": "fotos/casa-ba/linea-7.mp4",
+        "etapa": "Estructura del techo",
+        "fecha": "2024-05"
+      },
+      {
+        "foto": "fotos/casa-ba/linea-8.jpg",
+        "video": "fotos/casa-ba/linea-8.mp4",
+        "etapa": "Techo",
+        "fecha": "2024-05"
+      },
+      {
+        "foto": "fotos/casa-ba/linea-9.jpg",
+        "video": "fotos/casa-ba/linea-9.mp4",
+        "etapa": "Techo terminado",
+        "fecha": "2024-06"
+      },
+      {
+        "foto": "fotos/casa-ba/linea-10.jpg",
+        "video": "fotos/casa-ba/linea-10.mp4",
+        "etapa": "Aberturas y galería",
+        "fecha": "2024-07"
+      }
+    ],
+    "videos": [
+      {
+        "titulo": "La obra en video",
+        "video": "fotos/casa-ba/recorrido.mp4"
+      }
+    ],
+    "fotos_obra": [
+      "fotos/casa-ba/obra-foto-01.jpg",
+      "fotos/casa-ba/obra-foto-02.jpg",
+      "fotos/casa-ba/obra-foto-03.jpg",
+      "fotos/casa-ba/obra-foto-04.jpg",
+      "fotos/casa-ba/obra-foto-05.jpg",
+      "fotos/casa-ba/obra-foto-06.jpg",
+      "fotos/casa-ba/obra-foto-07.jpg",
+      "fotos/casa-ba/obra-foto-08.jpg",
+      "fotos/casa-ba/obra-foto-09.jpg",
+      "fotos/casa-ba/obra-foto-10.jpg",
+      "fotos/casa-ba/obra-foto-11.jpg",
+      "fotos/casa-ba/obra-foto-12.jpg",
+      "fotos/casa-ba/obra-foto-13.jpg"
+    ],
+    "comparaciones": [
+      {
+        "antes": "fotos/casa-ba/antes.jpg",
+        "despues": "fotos/casa-ba/despues.jpg",
+        "texto_antes": "En obra, mayo de 2024",
+        "texto_despues": "Junio de 2024"
+      }
+    ]
+  },
+  {
+    "slug": "casa-aa",
+    "codigo": "AA",
+    "nombre_publico": "Casa AA",
+    "tipo": "Casa nueva",
+    "ubicacion": "Pilar",
+    "destacada": false,
+    "proyecto": "",
+    "estudio_instagram": "",
+    "permiso_estudio": "",
+    "fotos": [
+      "fotos/casa-aa/tapa.jpg"
+    ],
+    "video": "",
+    "publicar": true,
+    "permiso_dueno": "23-12-2026",
+    "solo_obra": true,
+    "proceso": [
+      {
+        "foto": "fotos/casa-aa/linea-1.jpg",
+        "etapa": "Movimiento de suelo",
+        "fecha": "2024-04"
+      },
+      {
+        "foto": "fotos/casa-aa/linea-2.jpg",
+        "video": "fotos/casa-aa/linea-2.mp4",
+        "etapa": "Pilotines",
+        "fecha": "2024-05"
+      },
+      {
+        "foto": "fotos/casa-aa/linea-3.jpg",
+        "video": "fotos/casa-aa/linea-3.mp4",
+        "etapa": "Vigas de fundación",
+        "fecha": "2024-05"
+      },
+      {
+        "foto": "fotos/casa-aa/linea-4.jpg",
+        "video": "fotos/casa-aa/linea-4.mp4",
+        "etapa": "Primeros muros",
+        "fecha": "2024-06"
+      },
+      {
+        "foto": "fotos/casa-aa/linea-5.jpg",
+        "video": "fotos/casa-aa/linea-5.mp4",
+        "etapa": "Muros",
+        "fecha": "2024-07"
+      },
+      {
+        "foto": "fotos/casa-aa/linea-6.jpg",
+        "video": "fotos/casa-aa/linea-6.mp4",
+        "etapa": "Techo",
+        "fecha": "2024-09"
+      },
+      {
+        "foto": "fotos/casa-aa/linea-7.jpg",
+        "video": "fotos/casa-aa/linea-7.mp4",
+        "etapa": "Revoque",
+        "fecha": "2024-09"
+      }
+    ],
+    "videos": [
+      {
+        "titulo": "La obra en video",
+        "video": "fotos/casa-aa/recorrido.mp4"
+      }
+    ],
+    "fotos_obra": [
+      "fotos/casa-aa/obra-foto-01.jpg",
+      "fotos/casa-aa/obra-foto-02.jpg",
+      "fotos/casa-aa/obra-foto-03.jpg",
+      "fotos/casa-aa/obra-foto-04.jpg",
+      "fotos/casa-aa/obra-foto-05.jpg",
+      "fotos/casa-aa/obra-foto-06.jpg",
+      "fotos/casa-aa/obra-foto-07.jpg",
+      "fotos/casa-aa/obra-foto-08.jpg",
+      "fotos/casa-aa/obra-foto-09.jpg",
+      "fotos/casa-aa/obra-foto-10.jpg",
+      "fotos/casa-aa/obra-foto-11.jpg",
+      "fotos/casa-aa/obra-foto-12.jpg"
+    ],
+    "comparaciones": [
+      {
+        "antes": "fotos/casa-aa/antes.jpg",
+        "despues": "fotos/casa-aa/despues.jpg",
+        "texto_antes": "En obra, julio de 2024",
+        "texto_despues": "Septiembre de 2024"
+      }
+    ]
+  },
+  {
     "slug": "casa-el-cebu",
     "codigo": "CB",
     "nombre_publico": "Casa El Cebú",
-    "en_proceso": true,
     "anio": 2026,
     "tipo": "Casa nueva",
     "ubicacion": "Pilar",
@@ -99,9 +736,181 @@
     "proyecto": "",
     "estudio_instagram": "",
     "permiso_estudio": "",
-    "fotos": [],
+    "fotos": [
+      "fotos/casa-el-cebu/tapa.jpg"
+    ],
     "video": "",
-    "publicar": true
+    "publicar": true,
+    "permiso_dueno": "23-12-2026",
+    "solo_obra": true,
+    "proceso": [
+      {
+        "foto": "fotos/casa-el-cebu/linea-1.jpg",
+        "video": "fotos/casa-el-cebu/linea-1.mp4",
+        "etapa": "Pilotines",
+        "fecha": "2024-05"
+      },
+      {
+        "foto": "fotos/casa-el-cebu/linea-2.jpg",
+        "video": "fotos/casa-el-cebu/linea-2.mp4",
+        "etapa": "Muros",
+        "fecha": "2024-07"
+      },
+      {
+        "foto": "fotos/casa-el-cebu/linea-3.jpg",
+        "video": "fotos/casa-el-cebu/linea-3.mp4",
+        "etapa": "Armado de la losa",
+        "fecha": "2024-07"
+      },
+      {
+        "foto": "fotos/casa-el-cebu/linea-4.jpg",
+        "video": "fotos/casa-el-cebu/linea-4.mp4",
+        "etapa": "Hormigonado de la losa",
+        "fecha": "2024-07"
+      },
+      {
+        "foto": "fotos/casa-el-cebu/linea-5.jpg",
+        "video": "fotos/casa-el-cebu/linea-5.mp4",
+        "etapa": "Losas",
+        "fecha": "2024-08"
+      },
+      {
+        "foto": "fotos/casa-el-cebu/linea-6.jpg",
+        "video": "fotos/casa-el-cebu/linea-6.mp4",
+        "etapa": "Revoque",
+        "fecha": "2024-09"
+      }
+    ],
+    "videos": [
+      {
+        "titulo": "La obra en video",
+        "video": "fotos/casa-el-cebu/recorrido.mp4"
+      }
+    ],
+    "fotos_obra": [
+      "fotos/casa-el-cebu/obra-foto-01.jpg",
+      "fotos/casa-el-cebu/obra-foto-02.jpg",
+      "fotos/casa-el-cebu/obra-foto-03.jpg",
+      "fotos/casa-el-cebu/obra-foto-04.jpg",
+      "fotos/casa-el-cebu/obra-foto-05.jpg",
+      "fotos/casa-el-cebu/obra-foto-06.jpg",
+      "fotos/casa-el-cebu/obra-foto-07.jpg",
+      "fotos/casa-el-cebu/obra-foto-08.jpg",
+      "fotos/casa-el-cebu/obra-foto-09.jpg",
+      "fotos/casa-el-cebu/obra-foto-10.jpg"
+    ],
+    "comparaciones": [
+      {
+        "antes": "fotos/casa-el-cebu/antes.jpg",
+        "despues": "fotos/casa-el-cebu/despues.jpg",
+        "texto_antes": "En obra, julio de 2024",
+        "texto_despues": "Septiembre de 2024"
+      }
+    ],
+    "en_proceso": true
+  },
+  {
+    "slug": "casa-nc",
+    "codigo": "NC",
+    "nombre_publico": "Casa NC",
+    "tipo": "Casa nueva",
+    "ubicacion": "Pilar",
+    "destacada": false,
+    "proyecto": "",
+    "estudio_instagram": "",
+    "permiso_estudio": "",
+    "fotos": [
+      "fotos/casa-nc/tapa.jpg"
+    ],
+    "video": "",
+    "publicar": true,
+    "permiso_dueno": "23-12-2026",
+    "solo_obra": true,
+    "proceso": [
+      {
+        "foto": "fotos/casa-nc/linea-1.jpg",
+        "video": "fotos/casa-nc/linea-1.mp4",
+        "etapa": "Ladrillo a la vista",
+        "fecha": "2024-03"
+      },
+      {
+        "foto": "fotos/casa-nc/linea-2.jpg",
+        "video": "fotos/casa-nc/linea-2.mp4",
+        "etapa": "Aberturas",
+        "fecha": "2024-06"
+      }
+    ],
+    "videos": [
+      {
+        "titulo": "La obra en video",
+        "video": "fotos/casa-nc/recorrido.mp4"
+      }
+    ],
+    "fotos_obra": [
+      "fotos/casa-nc/obra-foto-01.jpg",
+      "fotos/casa-nc/obra-foto-02.jpg",
+      "fotos/casa-nc/obra-foto-03.jpg"
+    ],
+    "comparaciones": [
+      {
+        "antes": "fotos/casa-nc/antes.jpg",
+        "despues": "fotos/casa-nc/despues.jpg",
+        "texto_antes": "En obra, marzo de 2024",
+        "texto_despues": "Junio de 2024"
+      }
+    ]
+  },
+  {
+    "slug": "casa-bf",
+    "codigo": "BF",
+    "nombre_publico": "Casa BF",
+    "tipo": "Casa nueva",
+    "ubicacion": "Pilar",
+    "destacada": false,
+    "proyecto": "",
+    "estudio_instagram": "",
+    "permiso_estudio": "",
+    "fotos": [
+      "fotos/casa-bf/tapa.jpg"
+    ],
+    "video": "",
+    "publicar": true,
+    "permiso_dueno": "23-12-2026",
+    "solo_obra": true,
+    "proceso": [
+      {
+        "foto": "fotos/casa-bf/linea-1.jpg",
+        "video": "fotos/casa-bf/linea-1.mp4",
+        "etapa": "En obra",
+        "fecha": "2025-10"
+      },
+      {
+        "foto": "fotos/casa-bf/linea-2.jpg",
+        "video": "fotos/casa-bf/linea-2.mp4",
+        "etapa": "Techo",
+        "fecha": "2025-10"
+      },
+      {
+        "foto": "fotos/casa-bf/linea-3.jpg",
+        "video": "fotos/casa-bf/linea-3.mp4",
+        "etapa": "Galería",
+        "fecha": "2025-10"
+      }
+    ],
+    "videos": [
+      {
+        "titulo": "La obra en video",
+        "video": "fotos/casa-bf/recorrido.mp4"
+      }
+    ],
+    "fotos_obra": [
+      "fotos/casa-bf/obra-foto-01.jpg",
+      "fotos/casa-bf/obra-foto-02.jpg",
+      "fotos/casa-bf/obra-foto-03.jpg",
+      "fotos/casa-bf/obra-foto-04.jpg",
+      "fotos/casa-bf/obra-foto-05.jpg",
+      "fotos/casa-bf/obra-foto-06.jpg"
+    ]
   },
   {
     "slug": "casa-na",
@@ -133,15 +942,38 @@
     "destacada": false,
     "proyecto": "SEDE",
     "estudio_instagram": "",
-    "permiso_estudio": "",
+    "permiso_estudio": "23-12-2026",
     "permiso_dueno": "23-12-2026",
     "fotos": [
       "fotos/casa-jm/01.jpg",
+      "fotos/casa-jm/mas-02.jpg",
       "fotos/casa-jm/02.jpg",
       "fotos/casa-jm/03.jpg"
     ],
     "video": "",
-    "publicar": true
+    "publicar": true,
+    "portada": 3
+  },
+  {
+    "slug": "casa-pi",
+    "codigo": "PI",
+    "nombre_publico": "Casa PI",
+    "tipo": "Casa nueva",
+    "ubicacion": "Pilar",
+    "destacada": false,
+    "proyecto": "",
+    "estudio_instagram": "",
+    "permiso_estudio": "",
+    "fotos": [
+      "fotos/casa-pi/03.jpg",
+      "fotos/casa-pi/04.jpg",
+      "fotos/casa-pi/01.jpg",
+      "fotos/casa-pi/02.jpg"
+    ],
+    "video": "",
+    "publicar": true,
+    "permiso_dueno": "23-12-2026",
+    "portada": 4
   },
   {
     "slug": "casa-ml",
@@ -172,10 +1004,42 @@
     "destacada": false,
     "proyecto": "SEDE",
     "estudio_instagram": "",
-    "permiso_estudio": "",
-    "fotos": [],
+    "permiso_estudio": "23-12-2026",
+    "fotos": [
+      "fotos/casa-sj/tapa.jpg"
+    ],
     "video": "",
-    "publicar": true
+    "publicar": true,
+    "permiso_dueno": "23-12-2026",
+    "solo_obra": true,
+    "proceso": [
+      {
+        "foto": "fotos/casa-sj/linea-1.jpg",
+        "etapa": "Contrapiso",
+        "fecha": "2025-03"
+      },
+      {
+        "foto": "fotos/casa-sj/linea-2.jpg",
+        "video": "fotos/casa-sj/linea-2.mp4",
+        "etapa": "Primeros muros",
+        "fecha": "2025-03"
+      },
+      {
+        "foto": "fotos/casa-sj/linea-3.jpg",
+        "video": "fotos/casa-sj/linea-3.mp4",
+        "etapa": "Muros",
+        "fecha": "2025-03"
+      }
+    ],
+    "videos": [
+      {
+        "titulo": "La obra en video",
+        "video": "fotos/casa-sj/recorrido.mp4"
+      }
+    ],
+    "fotos_obra": [
+      "fotos/casa-sj/obra-foto-01.jpg"
+    ]
   },
   {
     "slug": "casa-bc",
@@ -188,9 +1052,31 @@
     "proyecto": "",
     "estudio_instagram": "",
     "permiso_estudio": "",
-    "fotos": [],
+    "fotos": [
+      "fotos/casa-bc/01.jpg",
+      "fotos/casa-bc/02.jpg"
+    ],
     "video": "",
-    "publicar": true
+    "publicar": true,
+    "permiso_dueno": "23-12-2026"
+  },
+  {
+    "slug": "casa-js",
+    "codigo": "JS",
+    "nombre_publico": "Casa JS",
+    "tipo": "Casa nueva",
+    "ubicacion": "Pilar",
+    "destacada": false,
+    "proyecto": "",
+    "estudio_instagram": "",
+    "permiso_estudio": "",
+    "fotos": [
+      "fotos/casa-js/01.jpg",
+      "fotos/casa-js/02.jpg"
+    ],
+    "video": "",
+    "publicar": true,
+    "permiso_dueno": "23-12-2026"
   },
   {
     "slug": "ampliacion-cm",
